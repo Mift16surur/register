@@ -1,0 +1,40 @@
+// -------------------------------------------------------------
+// KATEGORI & SDMK
+// -------------------------------------------------------------
+model KategoriSdmk {
+  id         String       @id @default(uuid())
+  desc       String
+  rumpunSdmk RumpunSdmk[]
+
+  @@schema("sdmk")
+}
+
+model RumpunSdmk {
+  id             String          @id @default(uuid())
+  kategoriSdmkId String
+  desc           String
+  kategoriSdmk   KategoriSdmk    @relation(fields: [kategoriSdmkId], references: [id])
+  subRumpunSdmk  SubRumpunSdmk[]
+
+  @@schema("sdmk")
+}
+
+model SubRumpunSdmk {
+  id           String      @id @default(uuid())
+  rumpunSdmkId String
+  desc         String
+  rumpunSdmk   RumpunSdmk  @relation(fields: [rumpunSdmkId], references: [id])
+  jenisSdmk    JenisSdmk[]
+
+  @@schema("sdmk")
+}
+
+model JenisSdmk {
+  id              String        @id @default(uuid())
+  subRumpunSdmkId String
+  desc            String
+  subRumpunSdmk   SubRumpunSdmk @relation(fields: [subRumpunSdmkId], references: [id])
+  pekerjaan       Pekerjaan[]
+
+  @@schema("sdmk")
+}

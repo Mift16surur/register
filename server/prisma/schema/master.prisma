@@ -1,0 +1,66 @@
+// -------------------------------------------------------------
+// MASTER TABLES
+// -------------------------------------------------------------
+model MasterTempatLahir {
+  id      String    @id @default(uuid())
+  desc    String
+  pegawai Pegawai[]
+
+  @@schema("master")
+}
+
+model MasterAgama {
+  id      String    @id @default(uuid())
+  desc    String
+  pegawai Pegawai[]
+
+  @@schema("master")
+}
+
+model MasterJabatan {
+  id        String      @id @default(uuid())
+  desc      String
+  pekerjaan Pekerjaan[]
+
+  @@schema("master")
+}
+
+model MasterUnit {
+  id        String      @id @default(uuid())
+  desc      String
+  pekerjaan Pekerjaan[]
+
+  @@schema("master")
+}
+
+model MasterPendidikan {
+  id         String       @id @default(uuid())
+  desc       String
+  pendidikan Pendidikan[]
+
+  @@schema("master")
+}
+
+model MasterHubungan {
+  id              String            @id @default(uuid())
+  desc            String
+  anggotaKeluarga AnggotaKeluarga[]
+
+  @@schema("master")
+}
+
+model MasterPenyakit {
+  id              String            @id @default(uuid())
+  desc            String
+  riwayatPenyakit RiwayatPenyakit[]
+
+  @@schema("master")
+}
+
+model MasterParameterMCU {
+  id               String             @id @default(uuid())
+  desc             String
+  riwayatMCUDetail RiwayatMCUDetail[]
+
+  @@schema("master")
+}

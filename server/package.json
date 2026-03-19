@@ -9,11 +9,14 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@prisma/client": "^5.11.0",
+    "@prisma/client": "^6.19.2",
     "express": "^5.2.1",
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "prisma": "^5.11.0"
+    "prisma": "^6.19.2"
+  },
+  "prisma": {
+    "schema": "prisma/schema"
   }
 }

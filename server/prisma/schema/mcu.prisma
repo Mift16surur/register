@@ -1,0 +1,27 @@
+// -------------------------------------------------------------
+// MCU TABLES (4NF Normalized)
+// -------------------------------------------------------------
+model RiwayatMCU {
+  id         String   @id @default(uuid())
+  idPegawai  String
+  tanggalMCU DateTime
+  fileMCU    String?
+  status     String
+
+  pegawai          Pegawai            @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+  riwayatMCUDetail RiwayatMCUDetail[]
+
+  @@schema("mcu")
+}
+
+model RiwayatMCUDetail {
+  id             String @id @default(uuid())
+  idMCU          String
+  idParameterMCU String
+  nilaiParameter String
+
+  riwayatMCU         RiwayatMCU         @relation(fields: [idMCU], references: [id], onDelete: Cascade)
+  masterParameterMCU MasterParameterMCU @relation(fields: [idParameterMCU], references: [id])
+
+  @@schema("mcu")
+}
