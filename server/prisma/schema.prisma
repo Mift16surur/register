@@ -8,6 +8,53 @@ generator client {
 }
 
 // -------------------------------------------------------------
+// ENUMS
+// -------------------------------------------------------------
+enum JenisKelamin {
+  LAKI_LAKI
+  PEREMPUAN
+}
+
+enum StatusRecord {
+  ACTIVE
+  INACTIVE
+}
+
+enum StatusPernikahan {
+  BELUM_KAWIN
+  KAWIN
+  CERAI_HIDUP
+  CERAI_MATI
+}
+
+enum StatusAnak {
+  KANDUNG
+  TIRI
+  ANGKAT
+}
+
+enum StatusKepegawaian {
+  PKWT
+  PKWTT
+}
+
+enum HubunganKeluarga {
+  SUAMI
+  ISTRI
+  ANAK_KE_1
+  ANAK_KE_2
+  ANAK_KE_3
+  ANAK_KE_4
+  ANAK_KE_5
+  ANAK_KE_6
+  ANAK_KE_7
+  ANAK_KE_8
+  ANAK_KE_9
+  ANAK_KE_10
+  ANAK_KE_11
+}
+
+// -------------------------------------------------------------
 // MASTER TABLES
 // -------------------------------------------------------------
 model MasterTempatLahir {
@@ -40,12 +87,6 @@ model MasterPendidikan {
   pendidikan Pendidikan[]
 }
 
-model MasterHubungan {
-  id              String            @id @default(uuid())
-  desc            String
-  anggotaKeluarga AnggotaKeluarga[]
-}
-
 model MasterPenyakit {
   id              String            @id @default(uuid())
   desc            String
@@ -58,19 +99,58 @@ model MasterParameterMCU {
   riwayatMCUDetail RiwayatMCUDetail[]
 }
 
+model MasterProvinsi {
+  id            String          @id @default(uuid())
+  desc          String
+  alamatPegawai AlamatPegawai[]
+}
+
+model MasterKota {
+  id            String          @id @default(uuid())
+  desc          String
+  alamatPegawai AlamatPegawai[]
+}
+
+model MasterJenisAlamat {
+  id            String          @id @default(uuid())
+  desc          String
+  alamatPegawai AlamatPegawai[]
+}
+
+model MasterVaksin {
+  id     String   @id @default(uuid())
+  desc   String
+  vaksin Vaksin[]
+}
+
+model MasterSertifikasi {
+  id          String        @id @default(uuid())
+  desc        String
+  sertifikasi Sertifikasi[]
+}
+
+model MasterJenisSurat {
+  id           String         @id @default(uuid())
+  desc         String
+  suratPegawai SuratPegawai[]
+}
+
 // -------------------------------------------------------------
 // CORE TABLES & ENTITIES
 // -------------------------------------------------------------
 model Pegawai {
-  id            String   @id @default(uuid())
-  nik           String   @unique
+  id            String       @id @default(uuid())
+  nik           String       @unique
   namaLengkap   String
   tempatLahirId String?
   tanggalLahir  DateTime
-  jenisKelamin  String
+  jenisKelamin  JenisKelamin
   agamaId       String?
   fileKTP       String?
-  status        String
+  status        StatusRecord
+  nip           String?
+  npk           String?
+  idBiometric   String?
 
   masterTempatLahir MasterTempatLahir? @relation(fields: [tempatLahirId], references: [id])
   masterAgama       MasterAgama?       @relation(fields: [agamaId], references: [id])
@@ -89,21 +169,21 @@ model Pegawai {
 }
 
 model User {
-  id        String @id @default(uuid())
-  pegawaiId String @unique
-  username  String @unique
+  id        String       @id @default(uuid())
+  pegawaiId String       @unique
+  username  String       @unique
   password  String
-  status    String
+  status    StatusRecord
 
   pegawai Pegawai @relation(fields: [pegawaiId], references: [id], onDelete: Cascade)
 }
 
 // Relasi Many-to-Many untuk Penyakit (4NF)
 model RiwayatPenyakit {
-  id         String @id @default(uuid())
+  id         String       @id @default(uuid())
   idPegawai  String
   idPenyakit String
-  status     String
+  status     StatusRecord
 
   pegawai  Pegawai        @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
   penyakit MasterPenyakit @relation(fields: [idPenyakit], references: [id])
@@ -112,33 +192,32 @@ model RiwayatPenyakit {
 }
 
 model Keluarga {
-  id               String  @id @default(uuid())
+  id               String           @id @default(uuid())
   idPegawai        String
-  statusPernikahan String
+  statusPernikahan StatusPernikahan
   noKK             String
   fileKK           String?
-  status           String
+  status           StatusRecord
 
   pegawai         Pegawai           @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
   anggotaKeluarga AnggotaKeluarga[]
 }
 
 model AnggotaKeluarga {
-  id           String   @id @default(uuid())
+  id           String           @id @default(uuid())
   idKeluarga   String
   nama         String
-  hubunganId   String
+  hubungan     HubunganKeluarga
   tanggalLahir DateTime
-  statusAnak   String?
+  statusAnak   StatusAnak?
   urutanAnak   Int?
-  status       String
+  status       StatusRecord
 
-  keluarga       Keluarga       @relation(fields: [idKeluarga], references: [id], onDelete: Cascade)
-  masterHubungan MasterHubungan @relation(fields: [hubunganId], references: [id])
+  keluarga Keluarga @relation(fields: [idKeluarga], references: [id], onDelete: Cascade)
 }
 
 model Pendidikan {
-  id                  String    @id @default(uuid())
+  id                  String       @id @default(uuid())
   idPegawai           String
   namaSekolah         String
   jenjangPendidikanId String
@@ -147,7 +226,7 @@ model Pendidikan {
   noIjazah            String?
   tanggalKelulusan    DateTime?
   fileIjazah          String?
-  status              String
+  status              StatusRecord
 
   pegawai          Pegawai          @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
   masterPendidikan MasterPendidikan @relation(fields: [jenjangPendidikanId], references: [id])
@@ -169,59 +248,62 @@ model Diklat {
 model Sertifikasi {
   id                        String    @id @default(uuid())
   idPegawai                 String
-  jenisSertifikasi          String
+  sertifikasiId             String
   nomorSertifikasi          String?
   tanggalTerbitSertifikasi  DateTime?
   tanggalExpiredSertifikasi DateTime?
   fileSertifikasi           String?
 
-  pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+  pegawai           Pegawai           @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+  masterSertifikasi MasterSertifikasi @relation(fields: [sertifikasiId], references: [id])
 }
 
 model SuratPegawai {
-  id             String    @id @default(uuid())
+  id             String       @id @default(uuid())
   idPegawai      String
-  jenisSurat     String
+  jenisSuratId   String
   nomor          String
   judul          String
   tanggalTerbit  DateTime?
   tanggalExpired DateTime?
   keterangan     String?
   fileSurat      String?
-  status         String
+  status         StatusRecord
 
-  pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+  pegawai          Pegawai          @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+  masterJenisSurat MasterJenisSurat @relation(fields: [jenisSuratId], references: [id])
 }
 
 model Vaksin {
-  id               String    @id @default(uuid())
+  id               String       @id @default(uuid())
   idPegawai        String
-  namaVaksinasi    String
+  vaksinId         String
   tanggalVaksinasi DateTime?
-  status           String
+  status           StatusRecord
 
-  pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+  pegawai      Pegawai      @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+  masterVaksin MasterVaksin @relation(fields: [vaksinId], references: [id])
 }
 
 model AlamatPegawai {
-  id          String @id @default(uuid())
-  idPegawai   String
-  provinsi    String
-  kabupaten   String
-  alamat      String
-  jenisAlamat String
+  id            String @id @default(uuid())
+  idPegawai     String
+  provinsiId    String
+  kotaId        String
+  alamat        String
+  jenisAlamatId String
 
-  pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+  pegawai           Pegawai           @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+  masterProvinsi    MasterProvinsi    @relation(fields: [provinsiId], references: [id])
+  masterKota        MasterKota        @relation(fields: [kotaId], references: [id])
+  masterJenisAlamat MasterJenisAlamat @relation(fields: [jenisAlamatId], references: [id])
 }
 
 model Pekerjaan {
-  id                  String    @id @default(uuid())
+  id                  String            @id @default(uuid())
   idPegawai           String
-  nip                 String?
-  npk                 String?
-  idBiometric         String?
   mulaiKerja          DateTime?
-  statusKepegawaian   String
+  statusKepegawaian   StatusKepegawaian
   jenisSdmkId         String?
   jabatanId           String?
   unitKerjaId         String?
@@ -238,11 +320,11 @@ model Pekerjaan {
 // MCU TABLES (4NF Normalized)
 // -------------------------------------------------------------
 model RiwayatMCU {
-  id         String   @id @default(uuid())
+  id         String       @id @default(uuid())
   idPegawai  String
   tanggalMCU DateTime
   fileMCU    String?
-  status     String
+  status     StatusRecord
 
   pegawai          Pegawai            @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
   riwayatMCUDetail RiwayatMCUDetail[]
@@ -262,11 +344,11 @@ model RiwayatMCUDetail {
 // KONTAK & LAINNYA
 // -------------------------------------------------------------
 model KontakLainnya {
-  id             String @id @default(uuid())
+  id             String       @id @default(uuid())
   idPegawai      String
   jenisInformasi String
   nomor          String
-  status         String
+  status         StatusRecord
 
   pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
 }
