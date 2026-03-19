@@ -42,9 +42,8 @@ model MasterPendidikan {
 }
 
 model MasterHubungan {
-  id              String            @id @default(uuid())
-  desc            String
-  anggotaKeluarga AnggotaKeluarga[]
+  id   String @id @default(uuid())
+  desc String
 
   @@schema("master")
 }

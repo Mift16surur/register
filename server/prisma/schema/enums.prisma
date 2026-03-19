@@ -1,0 +1,53 @@
+enum JenisKelamin {
+  LAKI_LAKI
+  PEREMPUAN
+
+  @@schema("core")
+}
+
+enum StatusRecord {
+  ACTIVE
+  INACTIVE
+  DELETED
+
+  @@schema("core")
+}
+
+enum StatusPernikahan {
+  BELUM_MENIKAH
+  MENIKAH
+  CERAI_HIDUP
+  CERAI_MATI
+
+  @@schema("core")
+}
+
+enum HubunganKeluarga {
+  SUAMI
+  ISTRI
+  ANAK
+  AYAH
+  IBU
+  SAUDARA
+
+  @@schema("core")
+}
+
+enum StatusAnak {
+  KANDUNG
+  TIRI
+  ANGKAT
+
+  @@schema("core")
+}
+
+enum StatusKepegawaian {
+  TETAP
+  KONTRAK
+  HONORER
+  CPNS
+  PNS
+  PPPK
+
+  @@schema("core")
+}
