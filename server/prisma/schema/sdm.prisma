@@ -1,139 +1,4 @@
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
-
-generator client {
-  provider = "prisma-client-js"
-}
-
 // -------------------------------------------------------------
-// ENUMS
-// -------------------------------------------------------------
-enum JenisKelamin {
-  LAKI_LAKI
-  PEREMPUAN
-}
-
-enum StatusRecord {
-  ACTIVE
-  INACTIVE
-}
-
-enum StatusPernikahan {
-  BELUM_KAWIN
-  KAWIN
-  CERAI_HIDUP
-  CERAI_MATI
-}
-
-enum StatusAnak {
-  KANDUNG
-  TIRI
-  ANGKAT
-}
-
-enum StatusKepegawaian {
-  PKWT
-  PKWTT
-}
-
-enum HubunganKeluarga {
-  SUAMI
-  ISTRI
-  ANAK_KE_1
-  ANAK_KE_2
-  ANAK_KE_3
-  ANAK_KE_4
-  ANAK_KE_5
-  ANAK_KE_6
-  ANAK_KE_7
-  ANAK_KE_8
-  ANAK_KE_9
-  ANAK_KE_10
-  ANAK_KE_11
-}
-
-// -------------------------------------------------------------
-// MASTER TABLES
-// -------------------------------------------------------------
-model MasterTempatLahir {
-  id      String    @id @default(uuid())
-  desc    String
-  pegawai Pegawai[]
-}
-
-model MasterAgama {
-  id      String    @id @default(uuid())
-  desc    String
-  pegawai Pegawai[]
-}
-
-model MasterJabatan {
-  id        String      @id @default(uuid())
-  desc      String
-  pekerjaan Pekerjaan[]
-}
-
-model MasterUnit {
-  id        String      @id @default(uuid())
-  desc      String
-  pekerjaan Pekerjaan[]
-}
-
-model MasterPendidikan {
-  id         String       @id @default(uuid())
-  desc       String
-  pendidikan Pendidikan[]
-}
-
-model MasterPenyakit {
-  id              String            @id @default(uuid())
-  desc            String
-  riwayatPenyakit RiwayatPenyakit[]
-}
-
-model MasterParameterMCU {
-  id               String             @id @default(uuid())
-  desc             String
-  riwayatMCUDetail RiwayatMCUDetail[]
-}
-
-model MasterProvinsi {
-  id            String          @id @default(uuid())
-  desc          String
-  alamatPegawai AlamatPegawai[]
-}
-
-model MasterKota {
-  id            String          @id @default(uuid())
-  desc          String
-  alamatPegawai AlamatPegawai[]
-}
-
-model MasterJenisAlamat {
-  id            String          @id @default(uuid())
-  desc          String
-  alamatPegawai AlamatPegawai[]
-}
-
-model MasterVaksin {
-  id     String   @id @default(uuid())
-  desc   String
-  vaksin Vaksin[]
-}
-
-model MasterSertifikasi {
-  id          String        @id @default(uuid())
-  desc        String
-  sertifikasi Sertifikasi[]
-}
-
-model MasterJenisSurat {
-  id           String         @id @default(uuid())
-  desc         String
-  suratPegawai SuratPegawai[]
-}
 
 // -------------------------------------------------------------
 // CORE TABLES & ENTITIES
@@ -166,6 +31,8 @@ model Pegawai {
   pekerjaan         Pekerjaan[]
   riwayatMCU        RiwayatMCU[]
   kontakLainnya     KontakLainnya[]
+
+  @@schema("core")
 }
 
 model User {
@@ -176,6 +43,8 @@ model User {
   status    StatusRecord
 
   pegawai Pegawai @relation(fields: [pegawaiId], references: [id], onDelete: Cascade)
+
+  @@schema("core")
 }
 
 // Relasi Many-to-Many untuk Penyakit (4NF)
@@ -189,6 +58,7 @@ model RiwayatPenyakit {
   penyakit MasterPenyakit @relation(fields: [idPenyakit], references: [id])
 
   @@unique([idPegawai, idPenyakit])
+  @@schema("core")
 }
 
 model Keluarga {
@@ -201,6 +71,8 @@ model Keluarga {
 
   pegawai         Pegawai           @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
   anggotaKeluarga AnggotaKeluarga[]
+
+  @@schema("core")
 }
 
 model AnggotaKeluarga {
@@ -214,6 +86,8 @@ model AnggotaKeluarga {
   status       StatusRecord
 
   keluarga Keluarga @relation(fields: [idKeluarga], references: [id], onDelete: Cascade)
+
+  @@schema("core")
 }
 
 model Pendidikan {
@@ -230,6 +104,8 @@ model Pendidikan {
 
   pegawai          Pegawai          @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
   masterPendidikan MasterPendidikan @relation(fields: [jenjangPendidikanId], references: [id])
+
+  @@schema("core")
 }
 
 model Diklat {
@@ -243,6 +119,8 @@ model Diklat {
   fileSertifikat         String?
 
   pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+
+  @@schema("core")
 }
 
 model Sertifikasi {
@@ -254,8 +132,9 @@ model Sertifikasi {
   tanggalExpiredSertifikasi DateTime?
   fileSertifikasi           String?
 
-  pegawai           Pegawai           @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
-  masterSertifikasi MasterSertifikasi @relation(fields: [sertifikasiId], references: [id])
+  pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+
+  @@schema("core")
 }
 
 model SuratPegawai {
@@ -270,8 +149,9 @@ model SuratPegawai {
   fileSurat      String?
   status         StatusRecord
 
-  pegawai          Pegawai          @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
-  masterJenisSurat MasterJenisSurat @relation(fields: [jenisSuratId], references: [id])
+  pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+
+  @@schema("core")
 }
 
 model Vaksin {
@@ -281,8 +161,9 @@ model Vaksin {
   tanggalVaksinasi DateTime?
   status           StatusRecord
 
-  pegawai      Pegawai      @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
-  masterVaksin MasterVaksin @relation(fields: [vaksinId], references: [id])
+  pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+
+  @@schema("core")
 }
 
 model AlamatPegawai {
@@ -293,10 +174,9 @@ model AlamatPegawai {
   alamat        String
   jenisAlamatId String
 
-  pegawai           Pegawai           @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
-  masterProvinsi    MasterProvinsi    @relation(fields: [provinsiId], references: [id])
-  masterKota        MasterKota        @relation(fields: [kotaId], references: [id])
-  masterJenisAlamat MasterJenisAlamat @relation(fields: [jenisAlamatId], references: [id])
+  pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
+
+  @@schema("core")
 }
 
 model Pekerjaan {
@@ -314,30 +194,8 @@ model Pekerjaan {
   jenisSdmk     JenisSdmk?     @relation(fields: [jenisSdmkId], references: [id])
   masterJabatan MasterJabatan? @relation(fields: [jabatanId], references: [id])
   masterUnit    MasterUnit?    @relation(fields: [unitKerjaId], references: [id])
-}
 
-// -------------------------------------------------------------
-// MCU TABLES (4NF Normalized)
-// -------------------------------------------------------------
-model RiwayatMCU {
-  id         String       @id @default(uuid())
-  idPegawai  String
-  tanggalMCU DateTime
-  fileMCU    String?
-  status     StatusRecord
-
-  pegawai          Pegawai            @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
-  riwayatMCUDetail RiwayatMCUDetail[]
-}
-
-model RiwayatMCUDetail {
-  id             String @id @default(uuid())
-  idMCU          String
-  idParameterMCU String
-  nilaiParameter String
-
-  riwayatMCU         RiwayatMCU         @relation(fields: [idMCU], references: [id], onDelete: Cascade)
-  masterParameterMCU MasterParameterMCU @relation(fields: [idParameterMCU], references: [id])
+  @@schema("core")
 }
 
 // -------------------------------------------------------------
@@ -351,37 +209,6 @@ model KontakLainnya {
   status         StatusRecord
 
   pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
-}
 
-// -------------------------------------------------------------
-// KATEGORI & SDMK
-// -------------------------------------------------------------
-model KategoriSdmk {
-  id         String       @id @default(uuid())
-  desc       String
-  rumpunSdmk RumpunSdmk[]
-}
-
-model RumpunSdmk {
-  id             String          @id @default(uuid())
-  kategoriSdmkId String
-  desc           String
-  kategoriSdmk   KategoriSdmk    @relation(fields: [kategoriSdmkId], references: [id])
-  subRumpunSdmk  SubRumpunSdmk[]
-}
-
-model SubRumpunSdmk {
-  id           String      @id @default(uuid())
-  rumpunSdmkId String
-  desc         String
-  rumpunSdmk   RumpunSdmk  @relation(fields: [rumpunSdmkId], references: [id])
-  jenisSdmk    JenisSdmk[]
-}
-
-model JenisSdmk {
-  id              String        @id @default(uuid())
-  subRumpunSdmkId String
-  desc            String
-  subRumpunSdmk   SubRumpunSdmk @relation(fields: [subRumpunSdmkId], references: [id])
-  pekerjaan       Pekerjaan[]
+  @@schema("core")
 }
