@@ -1,0 +1,203 @@
+openapi: 3.0.0
+tags:
+  - name: HRIS - Pegawai
+    description: Master data Pegawai operations
+
+paths:
+  /api/hris/pegawai:
+    get:
+      summary: Retrieve a paginated list of Pegawai
+      tags: [HRIS - Pegawai]
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+          description: Page number
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+          description: Items per page
+      responses:
+        '200':
+          description: A paginated list of Pegawai
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Pegawai'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+        '500':
+          description: Internal server error
+    post:
+      summary: Create a new Pegawai
+      tags: [HRIS - Pegawai]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PegawaiCreateDTO'
+      responses:
+        '201':
+          description: Created successfully
+        '400':
+          description: Validation Error
+        '500':
+          description: Internal server error
+
+  /api/hris/pegawai/{id}:
+    get:
+      summary: Get Pegawai details by ID
+      tags: [HRIS - Pegawai]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The Pegawai ID
+      responses:
+        '200':
+          description: Pegawai object details
+        '404':
+          description: Data not found
+        '500':
+          description: Internal server error
+    put:
+      summary: Update an existing Pegawai by ID
+      tags: [HRIS - Pegawai]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PegawaiUpdateDTO'
+      responses:
+        '200':
+          description: Updated successfully
+        '400':
+          description: Validation Error
+        '404':
+          description: Data not found
+        '500':
+          description: Internal server error
+    delete:
+      summary: Remove a Pegawai by ID
+      tags: [HRIS - Pegawai]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Deleted successfully
+        '404':
+          description: Data not found
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    Pegawai:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '123e4567-e89b-12d3-a456-426614174000'
+        nik:
+          type: string
+          example: '1234567890123456'
+        namaLengkap:
+          type: string
+          example: 'John Doe'
+        tanggalLahir:
+          type: string
+          format: date-time
+        jenisKelamin:
+          type: string
+          enum: [PRIA, WANITA]
+        status:
+          type: string
+          enum: [AKTIF, TIDAK_AKTIF]
+    PegawaiCreateDTO:
+      type: object
+      required:
+        - nik
+        - namaLengkap
+        - tanggalLahir
+        - jenisKelamin
+        - status
+      properties:
+        nik:
+          type: string
+        namaLengkap:
+          type: string
+        tanggalLahir:
+          type: string
+          format: date-time
+        jenisKelamin:
+          type: string
+          enum: [PRIA, WANITA]
+        status:
+          type: string
+          enum: [AKTIF, TIDAK_AKTIF]
+        tempatLahirId:
+          type: string
+        agamaId:
+          type: string
+        fileKTP:
+          type: string
+        nip:
+          type: string
+        npk:
+          type: string
+        idBiometric:
+          type: string
+    PegawaiUpdateDTO:
+      type: object
+      properties:
+        nik:
+          type: string
+        namaLengkap:
+          type: string
+        tanggalLahir:
+          type: string
+          format: date-time
+        jenisKelamin:
+          type: string
+          enum: [PRIA, WANITA]
+        status:
+          type: string
+          enum: [AKTIF, TIDAK_AKTIF]
+    PaginationMeta:
+      type: object
+      properties:
+        total:
+          type: integer
+          example: 100
+        page:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 10
+        totalPages:
+          type: integer
+          example: 10

@@ -1,0 +1,149 @@
+openapi: 3.0.0
+tags:
+  - name: HRIS Pendidikan
+    description: Master data Pendidikan untuk Pegawai
+
+components:
+  schemas:
+    Pendidikan:
+      type: object
+      required:
+        - idPegawai
+        - namaSekolah
+        - jenjangPendidikanId
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        idPegawai:
+          type: string
+          format: uuid
+        namaSekolah:
+          type: string
+        jenjangPendidikanId:
+          type: string
+          format: uuid
+        programStudi:
+          type: string
+          nullable: true
+        akreditasi:
+          type: string
+          nullable: true
+        noIjazah:
+          type: string
+          nullable: true
+        tanggalKelulusan:
+          type: string
+          format: date-time
+          nullable: true
+        fileIjazah:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [ACTIVE, INACTIVE]
+
+paths:
+  /api/hris/pendidikan:
+    get:
+      summary: Retrieve a paginated list of all Pendidikan records
+      tags: [HRIS Pendidikan]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+          description: Page number
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          description: Number of items per page
+      responses:
+        '200':
+          description: A paginated list of pendidikan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Pendidikan'
+                  meta:
+                    type: object
+    post:
+      summary: Create a new Pendidikan record
+      tags: [HRIS Pendidikan]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pendidikan'
+      responses:
+        '201':
+          description: Created successfully
+          
+  /api/hris/pendidikan/{idPegawai}:
+    get:
+      summary: Retrieve Pendidikan history for a specific Pegawai
+      tags: [HRIS Pendidikan]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: idPegawai
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: A list of pendidikan records
+          
+  /api/hris/pendidikan/{id}:
+    put:
+      summary: Update a Pendidikan record
+      tags: [HRIS Pendidikan]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pendidikan'
+      responses:
+        '200':
+          description: Updated successfully
+    delete:
+      summary: Delete a Pendidikan record
+      tags: [HRIS Pendidikan]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Deleted successfully

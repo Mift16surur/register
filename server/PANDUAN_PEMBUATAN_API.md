@@ -40,11 +40,12 @@ Controller bertugas memproses interaksi protokol HTTP. Controller akan menggunak
 Definisikan *endpoint url path* menggunakan Express `Router()`.
 - Petakan verba HTTP standar (`GET`, `POST`, `PUT`, `DELETE`) dan hubungkan ke fungsi-fungsi Controller yang baru saja dibuat.
 
-## 8. Mendaftarkan Route ke `index.ts` Utama
-Buka file *entry-point* aplikasi (`src/index.ts`).
+## 8. Mendaftarkan Route ke Central Router Modul
+Buka file router utama modul Anda (misalnya `src/modules/hris/hris.route.ts`).
 - Segera _import_ file _route_ baru tersebut.
-- Pasangkan pada _path URL base_ dengan fungsi `app.use()`, misalnya:
-  `app.use("/api/hris/diklat", diklatRoutes);`
+- Pasangkan pada _path URL base_ dengan fungsi `router.use()`, misalnya:
+  `router.use("/diklat", diklatRoutes);`
+> *(Catatan: URL dasar `/api/hris` atau `/api/master` sudah diatur dan dilempar secara otomatis oleh Central Root Router di `src/routes/index.ts` menuju file index `index.ts`)*.
 
 ## 9. Menambahkan Spesifikasi Swagger (`src/docs/.../[nama].yaml`)
 Dokumentasikan *endpoint* API kedalam file berformat YAML mengikuti sintaks **OpenAPI 3.0**.
