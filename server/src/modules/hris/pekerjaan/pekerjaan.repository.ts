@@ -2,10 +2,11 @@ import prisma from '../../../core/prisma';
 import { Prisma } from '@prisma/client';
 import { PaginationQuery, PaginatedResult } from '../../../shared/interfaces/pagination.interface';
 import { PekerjaanEntity } from './pekerjaan.interface';
+import { PAGINATION } from '../../../shared/constants/pagination.constant';
 
 export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<PekerjaanEntity>> => {
-  const page = Number(query.page) || 1;
-  const limit = Number(query.limit) || 10;
+  const page = Number(query.page) || PAGINATION.DEFAULT_PAGE;
+  const limit = Number(query.limit) || PAGINATION.DEFAULT_LIMIT;
   const skip = (page - 1) * limit;
 
   const [data, total] = await Promise.all([

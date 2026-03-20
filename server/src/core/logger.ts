@@ -5,6 +5,9 @@ import { Request, Response, NextFunction } from 'express';
  */
 export const requestLogger = (req: Request, res: Response, next: NextFunction) => {
   const start = Date.now();
+
+  const time = new Date().toISOString();
+  console.log(`[${time}] ${req.method} ${req.url}`);
   
   // Store the original json/send functions to intercept the response body
   const originalJson = res.json;

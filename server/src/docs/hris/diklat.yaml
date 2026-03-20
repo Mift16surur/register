@@ -1,0 +1,142 @@
+openapi: 3.0.0
+tags:
+  - name: HRIS Diklat
+    description: Master data Pendidikan dan Pelatihan for Pegawai
+
+components:
+  schemas:
+    Diklat:
+      type: object
+      required:
+        - idPegawai
+        - namaPelatihan
+      properties:
+        id:
+          type: string
+          format: uuid
+        idPegawai:
+          type: string
+          format: uuid
+        namaPelatihan:
+          type: string
+        tempatPelatihan:
+          type: string
+          nullable: true
+        tanggalAwalPelatihan:
+          type: string
+          format: date-time
+          nullable: true
+        tanggalAkhirPelatihan:
+          type: string
+          format: date-time
+          nullable: true
+        penyelenggaraPelatihan:
+          type: string
+          nullable: true
+        fileSertifikat:
+          type: string
+          nullable: true
+
+paths:
+  /api/hris/diklat:
+    get:
+      summary: Retrieve a paginated list of all Diklat records
+      tags: [HRIS Diklat]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+          description: Page number
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          description: Number of items per page
+      responses:
+        '200':
+          description: A paginated list of diklat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Diklat'
+                  meta:
+                    type: object
+    post:
+      summary: Create a new Diklat record
+      tags: [HRIS Diklat]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Diklat'
+      responses:
+        '201':
+          description: Created successfully
+          
+  /api/hris/diklat/{idPegawai}:
+    get:
+      summary: Retrieve Diklat history for a specific Pegawai
+      tags: [HRIS Diklat]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: idPegawai
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: A list of diklat records
+          
+  /api/hris/diklat/{id}:
+    put:
+      summary: Update a Diklat record
+      tags: [HRIS Diklat]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Diklat'
+      responses:
+        '200':
+          description: Updated successfully
+    delete:
+      summary: Delete a Diklat record
+      tags: [HRIS Diklat]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Deleted successfully

@@ -1,0 +1,191 @@
+openapi: 3.0.0
+tags:
+  - name: HRIS - Pekerjaan
+    description: History of Pekerjaan for Pegawai
+
+paths:
+  /api/hris/pekerjaan:
+    get:
+      summary: Retrieve all Pekerjaan list
+      tags: [HRIS - Pekerjaan]
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: A paginated list of Pekerjaan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Pekerjaan'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+        '500':
+          description: Internal server error
+    post:
+      summary: Create a new Pekerjaan entry
+      tags: [HRIS - Pekerjaan]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PekerjaanCreateDTO'
+      responses:
+        '201':
+          description: Created successfully
+        '400':
+          description: Validation Error
+        '500':
+          description: Internal server error
+
+  /api/hris/pekerjaan/{idPegawai}:
+    get:
+      summary: Retrieve Pekerjaan history for a specific Pegawai
+      tags: [HRIS - Pekerjaan]
+      parameters:
+        - in: path
+          name: idPegawai
+          required: true
+          schema:
+            type: string
+          description: The parent Pegawai ID
+      responses:
+        '200':
+          description: Array of Pekerjaan historical records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pekerjaan'
+        '404':
+          description: Data not found (returns empty array)
+        '500':
+          description: Internal server error
+
+  /api/hris/pekerjaan/{id}:
+    put:
+      summary: Update a specific Pekerjaan record
+      tags: [HRIS - Pekerjaan]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PekerjaanUpdateDTO'
+      responses:
+        '200':
+          description: Updated successfully
+        '400':
+          description: Validation Error
+        '404':
+          description: Data not found
+        '500':
+          description: Internal server error
+    delete:
+      summary: Remove a specific Pekerjaan record
+      tags: [HRIS - Pekerjaan]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Deleted successfully
+        '404':
+          description: Data not found
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    Pekerjaan:
+      type: object
+      properties:
+        id:
+          type: string
+        idPegawai:
+          type: string
+        mulaiKerja:
+          type: string
+          format: date-time
+        statusKepegawaian:
+          type: string
+          enum: [PKWT, PKWTT]
+        jenisSdmkId:
+          type: string
+        jabatanId:
+          type: string
+        unitKerjaId:
+          type: string
+        berhentiKerja:
+          type: boolean
+        alasanBerhentiKerja:
+          type: string
+    PekerjaanCreateDTO:
+      type: object
+      required:
+        - idPegawai
+        - statusKepegawaian
+      properties:
+        idPegawai:
+          type: string
+        mulaiKerja:
+          type: string
+          format: date-time
+        statusKepegawaian:
+          type: string
+          enum: [PKWT, PKWTT]
+        jenisSdmkId:
+          type: string
+        jabatanId:
+          type: string
+        unitKerjaId:
+          type: string
+        berhentiKerja:
+          type: boolean
+        alasanBerhentiKerja:
+          type: string
+    PekerjaanUpdateDTO:
+      type: object
+      properties:
+        idPegawai:
+          type: string
+        mulaiKerja:
+          type: string
+          format: date-time
+        statusKepegawaian:
+          type: string
+          enum: [PKWT, PKWTT]
+        jenisSdmkId:
+          type: string
+        jabatanId:
+          type: string
+        unitKerjaId:
+          type: string
+        berhentiKerja:
+          type: boolean
+        alasanBerhentiKerja:
+          type: string
