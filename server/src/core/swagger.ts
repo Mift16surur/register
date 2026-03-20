@@ -36,7 +36,7 @@ const createSpec = (title: string, description: string, apiPaths: string[]) => {
       },
       servers: [
         {
-          url: 'http://localhost:3000',
+          url: process.env.BASE_URL || `http://localhost:${process.env.PORT || 3001}`,
           description: 'Local development server',
         },
       ],
@@ -60,7 +60,13 @@ export const hrisSpec = createSpec(
 export const masterSpec = createSpec(
   'Superapps Master API',
   'Master data management module.',
-  ['../docs/**/*.yaml']
+  ['../docs/master/**/*.yaml', '../modules/master/**/*.route.ts', '../modules/master/**/*.ts']
+);
+
+export const sdmkSpec = createSpec(
+  'Superapps SDMK API',
+  'SDMK hierarchy module (Kategori → Rumpun → SubRumpun → Jenis).',
+  ['../docs/sdmk/**/*.yaml']
 );
 
 export const registerSpec = createSpec(
