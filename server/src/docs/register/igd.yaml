@@ -1,0 +1,105 @@
+tags:
+  - name: Register IGD
+    description: Registration routes for IGD
+
+paths:
+  /api/register/igd:
+    get:
+      summary: Retrieve all IGD registrations
+      tags: [Register IGD]
+      security:
+        - bearerAuth: []
+      responses:
+        200:
+          description: A list of IGD registrations.
+    post:
+      summary: Create a new IGD registration
+      tags: [Register IGD]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              # Add properties here as needed
+              example:
+                patientName: "John Doe"
+      responses:
+        201:
+          description: Created registration successfully
+
+  /api/register/igd/{id}:
+    get:
+      summary: Retrieve a single IGD registration by ID
+      tags: [Register IGD]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The IGD registration ID
+      responses:
+        200:
+          description: IGD registration details
+        404:
+          description: Registration not found
+    put:
+      summary: Update an existing IGD registration
+      tags: [Register IGD]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+      responses:
+        200:
+          description: Registration updated
+    delete:
+      summary: Delete an IGD registration
+      tags: [Register IGD]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: Registration deleted
+
+  /api/register/igd/import:
+    post:
+      summary: Import IGD registrations via Excel/CSV
+      tags: [Register IGD]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: The Excel/CSV file to import
+      responses:
+        200:
+          description: Import completed successfully

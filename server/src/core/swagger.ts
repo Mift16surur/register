@@ -2,45 +2,76 @@
 import swaggerJSDoc from 'swagger-jsdoc';
 import path from 'path';
 
-const options: swaggerJSDoc.Options = {
-  definition: {
-    openapi: '3.0.0',
-    info: {
-      title: 'Superapps HRIS API',
-      version: '1.0.0',
-      description: 'API documentation for the Superapps server modules.',
-    },
-    servers: [
-      {
-        url: 'http://localhost:3000',
-        description: 'Local development server',
-      },
-    ],
-    components: {
-      securitySchemes: {
-        bearerAuth: {
-          type: 'http',
-          scheme: 'bearer',
-          bearerFormat: 'JWT',
-        },
-      },
-      responses: {
-        UnauthorizedError: {
-          description: 'Access token is missing or invalid',
-        },
+const baseDefinition = {
+  openapi: '3.0.0',
+  components: {
+    securitySchemes: {
+      bearerAuth: {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
       },
     },
-    security: [
-      {
-        bearerAuth: [],
+    responses: {
+      UnauthorizedError: {
+        description: 'Access token is missing or invalid',
       },
-    ],
+    },
   },
-  apis: [
-    path.join(__dirname, '../modules/**/*.route.ts'),
-    path.join(__dirname, '../modules/**/*.ts'),
-    path.join(__dirname, '../docs/**/*.yaml'),
+  security: [
+    {
+      bearerAuth: [],
+    },
   ],
 };
 
-export const swaggerSpec = swaggerJSDoc(options);
+const createSpec = (title: string, description: string, apiPaths: string[]) => {
+  return swaggerJSDoc({
+    definition: {
+      ...baseDefinition,
+      info: {
+        title,
+        version: '1.0.0',
+        description,
+      },
+      servers: [
+        {
+          url: 'http://localhost:3000',
+          description: 'Local development server',
+        },
+      ],
+    },
+    apis: apiPaths.map(p => path.resolve(__dirname, p)),
+  });
+};
+
+export const authSpec = createSpec(
+  'Superapps Auth API',
+  'Authentication and Authorization module.',
+  ['../modules/auth/**/*.route.ts', '../modules/auth/**/*.ts']
+);
+
+export const hrisSpec = createSpec(
+  'Superapps HRIS API',
+  'Human Resource Information System module.',
+  ['../docs/hris/**/*.yaml']
+);
+
+export const masterSpec = createSpec(
+  'Superapps Master API',
+  'Master data management module.',
+  ['../docs/**/*.yaml']
+);
+
+export const registerSpec = createSpec(
+  'Superapps Register API',
+  'Registration module (IGD, Ranap, IBS).',
+  ['../modules/register/**/*.route.ts', '../modules/register/**/*.ts', '../docs/register/**/*.yaml']
+);
+
+
+export const combinedSpec = createSpec(
+  'Superapps Full API',
+  'All modules combined.',
+  ['../modules/**/*.route.ts', '../modules/**/*.ts', '../docs/**/*.yaml']
+);

@@ -2,12 +2,9 @@ import express, { Request, Response } from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import swaggerUi from "swagger-ui-express";
-import { swaggerSpec } from "./core/swagger";
+import { authSpec, hrisSpec, masterSpec, registerSpec, combinedSpec } from "./core/swagger";
 import { requestLogger } from "./core/logger";
-import authRoutes from "./modules/auth/auth.route";
-import masterRoutes from "./modules/master/master.route";
 import appRoutes from "./routes";
-// // import igdRoutes from "./modules/register/igd/igd.route";
 
 dotenv.config();
 
@@ -21,10 +18,13 @@ app.use(requestLogger);
 
 // Routes (Centralized via src/routes/index.ts)
 app.use("/api", appRoutes);
-// app.use("/api/register/igd", igdRoutes);
 
-// Swagger Documentation route
-app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+// Swagger Documentation routes
+app.use("/api-docs/auth", swaggerUi.serve, (req: any, res: any, next: any) => swaggerUi.setup(authSpec)(req, res, next));
+app.use("/api-docs/hris", swaggerUi.serve, (req: any, res: any, next: any) => swaggerUi.setup(hrisSpec)(req, res, next));
+app.use("/api-docs/master", swaggerUi.serve, (req: any, res: any, next: any) => swaggerUi.setup(masterSpec)(req, res, next));
+app.use("/api-docs/register", swaggerUi.serve, (req: any, res: any, next: any) => swaggerUi.setup(registerSpec)(req, res, next));
+app.use("/api-docs", swaggerUi.serve, (req: any, res: any, next: any) => swaggerUi.setup(combinedSpec)(req, res, next));
 
 // Health check
 app.get("/", (req: Request, res: Response) => {
@@ -36,4 +36,8 @@ app.listen(port, () => {
   console.log(
     `Swagger documentation is available at http://localhost:${port}/api-docs`,
   );
+  console.log(`- Auth: http://localhost:${port}/api-docs/auth`);
+  console.log(`- HRIS: http://localhost:${port}/api-docs/hris`);
+  console.log(`- Master: http://localhost:${port}/api-docs/master`);
+  console.log(`- Register: http://localhost:${port}/api-docs/register`);
 });

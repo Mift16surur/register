@@ -1,1 +1,49 @@
+model RegisterIgd {
+    id                      String    @id @default(uuid())
+    idKunjungan             String?
+    idTagihan               String?
+    idAsesmenMedis          String?
+    tanggalRencanaRanap     DateTime?
+    tanggalRegistrasi       DateTime?
+    tanggalPulang           DateTime?
+    noRM                    String?
+    namaPasien              String?
+    nik                     String?
+    tanggalLahir            DateTime?
+    umur                    Int?
+    jenisKelamin            String?
+    keteranganPasien        String?
+    hakKelasBPJS            String?
+    kelasKunjungan          String?
+    rsRujukanEksternal      String?
+    tanggalRujukanEksternal DateTime?
+    provinsi                String?
+    kota                    String?
+    kecamatan               String?
+    kelurahan               String?
+    alamatLengkap           String?
+    spesialis               String?
+    jaminan                 String?
+    noAsuransi              String?
+    noSEP                   String?
+    instalasi               String?
+    bed                     String?
+    ruangan                 String?
+    dokter                  String?
+    jadwalDokter            String?
+    poliklinik              String?
+    diagnosa                String?
+    diagnosaSekunder        String?
+    tindakan                String?
+    tindakanSekunder        String?
+    los                     Int?
+    statusHapus             Boolean?
+    statusBatal             Boolean?
+    tindakLanjut            String?
+    deletedDate             DateTime?
+    deletedUser             String?
+    createdAt               DateTime?
+    updatedAt               DateTime?
 
+    @@schema("register")
+}
