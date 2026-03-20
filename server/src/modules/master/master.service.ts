@@ -1,6 +1,6 @@
 import * as masterRepository from './master.repository';
 import { MasterEntity, MasterCreateDTO, MasterUpdateDTO } from './master.interface';
-import { PaginationQuery, PaginatedResult } from '../../../shared/interfaces/pagination.interface';
+import { PaginationQuery, PaginatedResult } from '../../shared/interfaces/pagination.interface';
 
 export const getMasterData = async (modelName: string, query: PaginationQuery): Promise<PaginatedResult<MasterEntity>> => {
   return await masterRepository.findMany(modelName, query);

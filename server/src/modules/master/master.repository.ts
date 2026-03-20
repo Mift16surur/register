@@ -1,5 +1,5 @@
-import prisma from '../../../core/prisma';
-import { PaginationQuery, PaginatedResult } from '../../../shared/interfaces/pagination.interface';
+import prisma from '../../core/prisma';
+import { PaginationQuery, PaginatedResult } from '../../shared/interfaces/pagination.interface';
 import { MasterEntity, MasterCreateDTO, MasterUpdateDTO } from './master.interface';
 
 export const findMany = async (modelName: string, query: PaginationQuery): Promise<PaginatedResult<MasterEntity>> => {
