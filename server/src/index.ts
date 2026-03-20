@@ -1,9 +1,14 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import swaggerUi from 'swagger-ui-express';
+import { swaggerSpec } from './core/swagger';
+import { requestLogger } from './core/logger';
 import authRoutes from './modules/auth/auth.route';
 import masterRoutes from './modules/hris/master/master.route';
 import pegawaiRoutes from './modules/hris/pegawai/pegawai.route';
+
+import igdRoutes from './modules/register/igd/igd.route';
 
 dotenv.config();
 
@@ -13,11 +18,16 @@ const port = process.env.PORT || 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(requestLogger);
 
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/hris/master', masterRoutes);
 app.use('/api/hris/pegawai', pegawaiRoutes);
+app.use('/api/register/igd', igdRoutes);
+
+// Swagger Documentation route
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 // Health check
 app.get('/', (req: Request, res: Response) => {
@@ -26,4 +36,5 @@ app.get('/', (req: Request, res: Response) => {
 
 app.listen(port, () => {
   console.log(`Server is running on port ${port}`);
+  console.log(`Swagger documentation is available at http://localhost:${port}/api-docs`);
 });
