@@ -2,8 +2,9 @@ import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import authRoutes from './modules/auth/auth.route';
-import masterRoutes from './modules/hris/master/master.route';
+import masterRoutes from './modules/master/master.route';
 import pegawaiRoutes from './modules/hris/pegawai/pegawai.route';
+import pekerjaanRoutes from './modules/hris/pekerjaan/pekerjaan.route';
 
 dotenv.config();
 
@@ -16,8 +17,9 @@ app.use(express.json());
 
 // Routes
 app.use('/api/auth', authRoutes);
-app.use('/api/hris/master', masterRoutes);
+app.use('/api/master', masterRoutes);
 app.use('/api/hris/pegawai', pegawaiRoutes);
+app.use('/api/hris/pekerjaan', pekerjaanRoutes);
 
 // Health check
 app.get('/', (req: Request, res: Response) => {

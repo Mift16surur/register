@@ -26,6 +26,17 @@ enum HubunganKeluarga {
   SUAMI
   ISTRI
   ANAK
+  ANAK_KE_1
+  ANAK_KE_2
+  ANAK_KE_3
+  ANAK_KE_4
+  ANAK_KE_5
+  ANAK_KE_6
+  ANAK_KE_7
+  ANAK_KE_8
+  ANAK_KE_9
+  ANAK_KE_10
+  ANAK_KE_11
   AYAH
   IBU
   SAUDARA
@@ -42,12 +53,8 @@ enum StatusAnak {
 }
 
 enum StatusKepegawaian {
-  TETAP
-  KONTRAK
-  HONORER
-  CPNS
-  PNS
-  PPPK
+  PKWT
+  PKWTT
 
   @@schema("core")
 }
