@@ -25,6 +25,12 @@ const baseDefinition = {
   ],
 };
 
+import dotenv from 'dotenv';
+
+dotenv.config();
+
+const port = process.env.PORT || 8000;
+
 const createSpec = (title: string, description: string, apiPaths: string[]) => {
   return swaggerJSDoc({
     definition: {
@@ -36,7 +42,7 @@ const createSpec = (title: string, description: string, apiPaths: string[]) => {
       },
       servers: [
         {
-          url: 'http://localhost:3000',
+          url: `http://localhost:${port}`,
           description: 'Local development server',
         },
       ],
@@ -66,7 +72,13 @@ export const masterSpec = createSpec(
 export const registerSpec = createSpec(
   'Superapps Register API',
   'Registration module (IGD, Ranap, IBS).',
-  ['../modules/register/**/*.route.ts', '../modules/register/**/*.ts', '../docs/register/**/*.yaml']
+  ['../docs/register/**/*.yaml']
+);
+
+export const pasienSpec = createSpec(
+  'Superapps Pasien API',
+  'Patient data management module.',
+  ['../docs/pasien/**/*.yaml']
 );
 
 

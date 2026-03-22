@@ -1,3 +1,4 @@
+import prisma from '../../../core/prisma';
 import * as igdRepository from './igd.repository';
 import { RegisterIgdCreateDTO, RegisterIgdQueryRequest, RegisterIgdResponse } from './igd.interface';
 import { PaginationQuery } from '../../../shared/interfaces/pagination.interface';
@@ -169,6 +170,50 @@ export const importFromExcel = async (fileBuffer: Buffer) => {
   console.log(`Prepared ${results.length} rows for insertion.`);
   if (results.length > 0) {
     const detail = await igdRepository.createMany(results);
+    
+    // Sync each row with the Pasien table (by noRM)
+    for (const row of results) {
+       if (row.noRM) {
+         try {
+           const existingPatient = await prisma.pasien.findFirst({
+             where: { noRM: row.noRM as string }
+           });
+
+           const patientData = {
+               namaPasien: row.namaPasien || null,
+               nik: row.nik || null,
+               tanggalLahir: row.tanggalLahir ? new Date(row.tanggalLahir as any) : null,
+               umur: row.umur || null,
+               jenisKelamin: row.jenisKelamin || null,
+               provinsi: row.provinsi || null,
+               kota: row.kota || null,
+               kecamatan: row.kecamatan || null,
+               kelurahan: row.kelurahan || null,
+               alamatLengkap: row.alamatLengkap || null,
+               jaminan: row.jaminan || null,
+               noAsuransi: row.noAsuransi || null,
+           };
+
+           if (existingPatient) {
+             await prisma.pasien.update({
+               where: { id: existingPatient.id },
+               data: patientData
+             });
+           } else {
+             await prisma.pasien.create({
+               data: {
+                 noRM: row.noRM as string,
+                 ...patientData
+               }
+             });
+           }
+         } catch (err) {
+           console.error(`Error syncing patient data for noRM ${row.noRM}:`, err);
+           // Continue processing other rows
+         }
+       }
+    }
+    
     console.log('Import result:', detail);
     return detail;
   }

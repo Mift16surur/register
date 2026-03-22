@@ -47,3 +47,27 @@ model RegisterIgd {
 
     @@schema("register")
 }
+
+model Pasien {
+    id            String    @id @default(uuid())
+    noRM          String?   @unique
+    namaPasien    String?
+    nik           String?
+    tanggalLahir  DateTime?
+    umur          Int?
+    jenisKelamin  String?
+    provinsi      String?
+    kota          String?
+    kecamatan     String?
+    kelurahan     String?
+    alamatLengkap String?
+    jaminan       String?
+    noAsuransi    String?
+    deletedDate   DateTime?
+    deletedUser   String?
+    createdAt     DateTime?
+    updatedAt     DateTime?
+    status        String?
+
+    @@schema("register")
+}
