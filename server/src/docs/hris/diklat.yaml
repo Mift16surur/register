@@ -41,7 +41,7 @@ paths:
   /api/hris/diklat:
     get:
       summary: Retrieve a paginated list of all Diklat records
-      tags: [HRIS Diklat]
+      tags: [HRIS - Diklat]
       security:
         - bearerAuth: []
       parameters:

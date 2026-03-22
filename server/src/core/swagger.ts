@@ -29,7 +29,7 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const port = process.env.PORT || 8000;
+const port = process.env.PORT;
 
 const createSpec = (title: string, description: string, apiPaths: string[]) => {
   return swaggerJSDoc({
@@ -42,7 +42,7 @@ const createSpec = (title: string, description: string, apiPaths: string[]) => {
       },
       servers: [
         {
-          url: `http://localhost:${port}`,
+          url: process.env.BASE_URL || `http://localhost:${process.env.PORT }`,
           description: 'Local development server',
         },
       ],
@@ -66,7 +66,13 @@ export const hrisSpec = createSpec(
 export const masterSpec = createSpec(
   'Superapps Master API',
   'Master data management module.',
-  ['../docs/**/*.yaml']
+  ['../docs/master/**/*.yaml', '../modules/master/**/*.route.ts', '../modules/master/**/*.ts']
+);
+
+export const sdmkSpec = createSpec(
+  'Superapps SDMK API',
+  'SDMK hierarchy module (Kategori → Rumpun → SubRumpun → Jenis).',
+  ['../docs/sdmk/**/*.yaml']
 );
 
 export const registerSpec = createSpec(

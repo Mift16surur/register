@@ -1,0 +1,437 @@
+openapi: 3.0.0
+tags:
+  - name: SDMK - Kategori
+    description: Kategori SDMK (level 1)
+  - name: SDMK - Rumpun
+    description: Rumpun SDMK (level 2, child of Kategori)
+  - name: SDMK - SubRumpun
+    description: Sub Rumpun SDMK (level 3, child of Rumpun)
+  - name: SDMK - Jenis
+    description: Jenis SDMK (level 4, child of SubRumpun — direferensi oleh Pekerjaan)
+
+components:
+  schemas:
+    KategoriSdmk:
+      type: object
+      required: [desc]
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        desc:
+          type: string
+
+    RumpunSdmk:
+      type: object
+      required: [kategoriSdmkId, desc]
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        kategoriSdmkId:
+          type: string
+          format: uuid
+        desc:
+          type: string
+
+    SubRumpunSdmk:
+      type: object
+      required: [rumpunSdmkId, desc]
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        rumpunSdmkId:
+          type: string
+          format: uuid
+        desc:
+          type: string
+
+    JenisSdmk:
+      type: object
+      required: [subRumpunSdmkId, desc]
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        subRumpunSdmkId:
+          type: string
+          format: uuid
+        desc:
+          type: string
+
+paths:
+  # ─────────────────────────────────────────
+  # KategoriSdmk
+  # ─────────────────────────────────────────
+  /api/sdmk/kategori:
+    get:
+      summary: Get all KategoriSdmk (paginated)
+      tags: [SDMK - Kategori]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        '200':
+          description: List KategoriSdmk
+    post:
+      summary: Create KategoriSdmk
+      tags: [SDMK - Kategori]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KategoriSdmk'
+      responses:
+        '201':
+          description: Created
+
+  /api/sdmk/kategori/{id}:
+    get:
+      summary: Get KategoriSdmk by ID
+      tags: [SDMK - Kategori]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: KategoriSdmk record
+        '404':
+          description: Not found
+    put:
+      summary: Update KategoriSdmk
+      tags: [SDMK - Kategori]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/KategoriSdmk'
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete KategoriSdmk
+      tags: [SDMK - Kategori]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Deleted
+
+  # ─────────────────────────────────────────
+  # RumpunSdmk
+  # ─────────────────────────────────────────
+  /api/sdmk/rumpun:
+    get:
+      summary: Get all RumpunSdmk (paginated)
+      tags: [SDMK - Rumpun]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        '200':
+          description: List RumpunSdmk
+    post:
+      summary: Create RumpunSdmk
+      tags: [SDMK - Rumpun]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RumpunSdmk'
+      responses:
+        '201':
+          description: Created
+
+  /api/sdmk/rumpun/by-kategori/{kategoriSdmkId}:
+    get:
+      summary: Get RumpunSdmk by KategoriSdmk
+      tags: [SDMK - Rumpun]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: kategoriSdmkId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: List filtered by Kategori
+
+  /api/sdmk/rumpun/{id}:
+    get:
+      summary: Get RumpunSdmk by ID
+      tags: [SDMK - Rumpun]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: RumpunSdmk record
+    put:
+      summary: Update RumpunSdmk
+      tags: [SDMK - Rumpun]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RumpunSdmk'
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete RumpunSdmk
+      tags: [SDMK - Rumpun]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Deleted
+
+  # ─────────────────────────────────────────
+  # SubRumpunSdmk
+  # ─────────────────────────────────────────
+  /api/sdmk/sub-rumpun:
+    get:
+      summary: Get all SubRumpunSdmk (paginated)
+      tags: [SDMK - SubRumpun]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        '200':
+          description: List SubRumpunSdmk
+    post:
+      summary: Create SubRumpunSdmk
+      tags: [SDMK - SubRumpun]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubRumpunSdmk'
+      responses:
+        '201':
+          description: Created
+
+  /api/sdmk/sub-rumpun/by-rumpun/{rumpunSdmkId}:
+    get:
+      summary: Get SubRumpunSdmk by RumpunSdmk
+      tags: [SDMK - SubRumpun]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: rumpunSdmkId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: List filtered by Rumpun
+
+  /api/sdmk/sub-rumpun/{id}:
+    get:
+      summary: Get SubRumpunSdmk by ID
+      tags: [SDMK - SubRumpun]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: SubRumpunSdmk record
+    put:
+      summary: Update SubRumpunSdmk
+      tags: [SDMK - SubRumpun]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubRumpunSdmk'
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete SubRumpunSdmk
+      tags: [SDMK - SubRumpun]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Deleted
+
+  # ─────────────────────────────────────────
+  # JenisSdmk
+  # ─────────────────────────────────────────
+  /api/sdmk/jenis:
+    get:
+      summary: Get all JenisSdmk (paginated)
+      tags: [SDMK - Jenis]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer }
+        - in: query
+          name: limit
+          schema: { type: integer }
+      responses:
+        '200':
+          description: List JenisSdmk
+    post:
+      summary: Create JenisSdmk
+      tags: [SDMK - Jenis]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JenisSdmk'
+      responses:
+        '201':
+          description: Created
+
+  /api/sdmk/jenis/by-sub-rumpun/{subRumpunSdmkId}:
+    get:
+      summary: Get JenisSdmk by SubRumpunSdmk
+      tags: [SDMK - Jenis]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: subRumpunSdmkId
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: List filtered by SubRumpun
+
+  /api/sdmk/jenis/{id}:
+    get:
+      summary: Get JenisSdmk by ID
+      tags: [SDMK - Jenis]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: JenisSdmk record
+    put:
+      summary: Update JenisSdmk
+      tags: [SDMK - Jenis]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JenisSdmk'
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete JenisSdmk
+      tags: [SDMK - Jenis]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Deleted

@@ -1,0 +1,286 @@
+openapi: 3.0.0
+tags:
+  - name: Master
+    description: |
+      Master data management. Parameter `:modelName` diisi dengan nama tabel master (case-sensitive):
+      `MasterTempatLahir`, `MasterAgama`, `MasterJabatan`, `MasterUnit`,
+      `MasterPendidikan`, `MasterHubungan`, `MasterPenyakit`, `MasterParameterMCU`
+
+components:
+  schemas:
+    MasterEntry:
+      type: object
+      required:
+        - desc
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+          description: UUID auto-generated
+        desc:
+          type: string
+          description: Deskripsi / label dari data master
+
+    MasterListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/MasterEntry'
+        meta:
+          type: object
+          properties:
+            total:
+              type: integer
+            page:
+              type: integer
+            limit:
+              type: integer
+
+paths:
+  /api/master/{modelName}:
+    get:
+      summary: Get all records of a master table (paginated)
+      tags: [Master]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: modelName
+          required: true
+          schema:
+            type: string
+            enum:
+              - masterTempatLahir
+              - masterAgama
+              - masterJabatan
+              - masterUnit
+              - masterPendidikan
+              - masterHubungan
+              - masterPenyakit
+              - masterParameterMCU
+              - masterProvinsi
+              - masterKota
+              - masterJenisAlamat
+              - masterVaksin
+              - masterSertifikasi
+              - masterJenisSurat
+          description: Nama model master table
+        - in: query
+          name: page
+          schema:
+            type: integer
+            default: 1
+          description: Nomor halaman
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 10
+          description: Jumlah data per halaman
+      responses:
+        '200':
+          description: Paginated list berhasil diambil
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MasterListResponse'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+    post:
+      summary: Create a new record in a master table
+      tags: [Master]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: modelName
+          required: true
+          schema:
+            type: string
+            enum:
+              - masterTempatLahir
+              - masterAgama
+              - masterJabatan
+              - masterUnit
+              - masterPendidikan
+              - masterHubungan
+              - masterPenyakit
+              - masterParameterMCU
+              - masterProvinsi
+              - masterKota
+              - masterJenisAlamat
+              - masterVaksin
+              - masterSertifikasi
+              - masterJenisSurat
+          description: Nama model master table
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MasterEntry'
+      responses:
+        '201':
+          description: Record berhasil dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/MasterEntry'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+  /api/master/{modelName}/{id}:
+    get:
+      summary: Get a single record by ID
+      tags: [Master]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: modelName
+          required: true
+          schema:
+            type: string
+            enum:
+              - masterTempatLahir
+              - masterAgama
+              - masterJabatan
+              - masterUnit
+              - masterPendidikan
+              - masterHubungan
+              - masterPenyakit
+              - masterParameterMCU
+              - masterProvinsi
+              - masterKota
+              - masterJenisAlamat
+              - masterVaksin
+              - masterSertifikasi
+              - masterJenisSurat
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Record ditemukan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/MasterEntry'
+        '404':
+          description: Record tidak ditemukan
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+    put:
+      summary: Update a record in a master table
+      tags: [Master]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: modelName
+          required: true
+          schema:
+            type: string
+            enum:
+              - masterTempatLahir
+              - masterAgama
+              - masterJabatan
+              - masterUnit
+              - masterPendidikan
+              - masterHubungan
+              - masterPenyakit
+              - masterParameterMCU
+              - masterProvinsi
+              - masterKota
+              - masterJenisAlamat
+              - masterVaksin
+              - masterSertifikasi
+              - masterJenisSurat
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MasterEntry'
+      responses:
+        '200':
+          description: Record berhasil diperbarui
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data:
+                    $ref: '#/components/schemas/MasterEntry'
+        '404':
+          description: Record tidak ditemukan
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+
+    delete:
+      summary: Delete a record from a master table
+      tags: [Master]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: modelName
+          required: true
+          schema:
+            type: string
+            enum:
+              - masterTempatLahir
+              - masterAgama
+              - masterJabatan
+              - masterUnit
+              - masterPendidikan
+              - masterHubungan
+              - masterPenyakit
+              - masterParameterMCU
+              - masterProvinsi
+              - masterKota
+              - masterJenisAlamat
+              - masterVaksin
+              - masterSertifikasi
+              - masterJenisSurat
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Record berhasil dihapus
+        '404':
+          description: Record tidak ditemukan
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'

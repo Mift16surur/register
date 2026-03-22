@@ -4,8 +4,9 @@ import { masterCreateSchema, masterUpdateSchema } from './master.validation';
 
 const validMasters: string[] = [
   'masterTempatLahir', 'masterAgama', 'masterJabatan', 'masterUnit',
-  'masterPendidikan', 'masterPenyakit', 'masterParameterMCU', 'masterProvinsi',
-  'masterKota', 'masterJenisAlamat', 'masterVaksin', 'masterSertifikasi', 'masterJenisSurat'
+  'masterPendidikan', 'masterHubungan', 'masterPenyakit', 'masterParameterMCU',
+  'masterProvinsi', 'masterKota', 'masterJenisAlamat',
+  'masterVaksin', 'masterSertifikasi', 'masterJenisSurat'
 ];
 
 const validateModel = (req: Request, res: Response): string | null => {
