@@ -1,0 +1,143 @@
+tags:
+  - name: Register Rujukan
+    description: Registration routes for Rujukan
+
+paths:
+  /api/register/rujukan:
+    get:
+      summary: Retrieve all rujukan data
+      tags: [Register Rujukan]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+          description: Page number
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          description: Data per page
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Search by patient name, institution, etc.
+        - in: query
+          name: status
+          schema:
+            type: string
+          description: Filter by status
+      responses:
+        200:
+          description: A list of rujukan data.
+        500:
+          description: Error fetching data
+
+    post:
+      summary: Create a new rujukan entry
+      tags: [Register Rujukan]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                instalasiPerujuk:
+                  type: string
+                namaPasien:
+                  type: string
+                riwayatTerapi:
+                  type: string
+                kondisiPasien:
+                  type: string
+                petugasPerujuk:
+                  type: string
+                noHp:
+                  type: string
+                ratting:
+                  type: integer
+                ulasan:
+                  type: string
+                status:
+                  type: string
+              example:
+                instalasiPerujuk: "IGD RS A"
+                namaPasien: "Budi Santoso"
+                riwayatTerapi: "Pemberian cairan infus"
+                kondisiPasien: "Stabil"
+                status: "Aktif"
+      responses:
+        201:
+          description: Rujukan created successfully
+        400:
+          description: Validation error
+
+  /api/register/rujukan/{id}:
+    get:
+      summary: Retrieve a single rujukan by ID
+      tags: [Register Rujukan]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The rujukan ID
+      responses:
+        200:
+          description: Rujukan details
+        404:
+          description: Rujukan not found
+
+    put:
+      summary: Update rujukan data
+      tags: [Register Rujukan]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ulasan:
+                  type: string
+                ratting:
+                  type: integer
+      responses:
+        200:
+          description: Rujukan updated successfully
+        404:
+          description: Rujukan not found
+
+    delete:
+      summary: Delete rujukan data
+      tags: [Register Rujukan]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: Rujukan deleted successfully
+        404:
+          description: Rujukan not found

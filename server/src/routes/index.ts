@@ -5,6 +5,8 @@ import hrisRoutes from '../modules/hris/hris.route';
 import igdRoutes from '../modules/register/igd/igd.route';
 import pasienRoutes from '../modules/pasien/pasien.route';
 import sdmkRoutes from '../modules/sdmk/sdmk.route';
+import perujukRoutes from '../modules/register/masterPerujuk/perujuk.route';
+import rujukanRoutes from '../modules/register/rujukan/rujukan.route';
 // import { ... } from ... ; // Future main modules like 'register' go here
 
 const router = Router();
@@ -15,5 +17,7 @@ router.use('/hris', hrisRoutes);
 router.use('/register/igd', igdRoutes);
 router.use('/pasien', pasienRoutes);
 router.use('/sdmk', sdmkRoutes);
+router.use('/register/perujuk', perujukRoutes);
+router.use('/register/rujukan', rujukanRoutes);
 
 export default router;

@@ -71,3 +71,41 @@ model Pasien {
 
     @@schema("register")
 }
+
+model masterPerujuk {
+    id          String    @id @default(uuid())
+    nama        String?
+    alamat      String?
+    noTelp      String?
+    kecamatan   String?
+    kota        String?
+    provinsi    String?
+    longitude   String?
+    latitude    String?
+    deletedDate DateTime?
+    deletedUser String?
+    createdAt   DateTime?
+    updatedAt   DateTime?
+    status      String?
+
+    @@schema("register")
+}
+
+model Rujukan {
+    id               String    @id @default(uuid())
+    instalasiPerujuk String?
+    namaPasien       String?
+    riwayatTerapi    String?
+    kondisiPasien    String?
+    petugasPerujuk   String?
+    noHp             String?
+    ratting          Int?
+    ulasan           String?
+    deletedDate      DateTime?
+    deletedUser      String?
+    createdAt        DateTime?
+    updatedAt        DateTime?
+    status           String?
+
+    @@schema("register")
+}

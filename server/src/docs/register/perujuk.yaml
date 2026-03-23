@@ -1,0 +1,142 @@
+tags:
+  - name: Master Perujuk
+    description: Registration routes for Master Perujuk
+
+paths:
+  /api/register/perujuk:
+    get:
+      summary: Retrieve all perujuk data
+      tags: [Master Perujuk]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: integer
+          description: Page number
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          description: Data per page
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Search by name, address, etc.
+      responses:
+        200:
+          description: A list of perujuk data.
+        500:
+          description: Error fetching data
+
+    post:
+      summary: Create a new perujuk entry
+      tags: [Master Perujuk]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nama:
+                  type: string
+                alamat:
+                  type: string
+                noTelp:
+                  type: string
+                kecamatan:
+                  type: string
+                kota:
+                  type: string
+                provinsi:
+                  type: string
+                longitude:
+                  type: string
+                latitude:
+                  type: string
+                status:
+                  type: string
+              example:
+                nama: "Puskesmas Banyumas"
+                alamat: "Jl. Banyumas No. 1"
+                noTelp: "0281-123456"
+                kecamatan: "Banyumas"
+                kota: "Banyumas"
+                provinsi: "Jawa Tengah"
+                longitude: "109.2417"
+                latitude: "-7.3344"
+                status: "Aktif"
+      responses:
+        201:
+          description: Perujuk created successfully
+        400:
+          description: Validation error
+
+  /api/register/perujuk/{id}:
+    get:
+      summary: Retrieve a single perujuk by ID
+      tags: [Master Perujuk]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The perujuk ID
+      responses:
+        200:
+          description: Perujuk details
+        404:
+          description: Perujuk not found
+
+    put:
+      summary: Update perujuk data
+      tags: [Master Perujuk]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nama:
+                  type: string
+                status:
+                  type: string
+      responses:
+        200:
+          description: Perujuk updated successfully
+        404:
+          description: Perujuk not found
+
+    delete:
+      summary: Delete perujuk data
+      tags: [Master Perujuk]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: Perujuk deleted successfully
+        404:
+          description: Perujuk not found
