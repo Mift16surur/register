@@ -123,19 +123,22 @@ components:
           example: '123e4567-e89b-12d3-a456-426614174000'
         nik:
           type: string
-          example: '1234567890123456'
+          example: '3302192206940001'
         namaLengkap:
           type: string
-          example: 'John Doe'
+          example: 'Administrator'
         tanggalLahir:
           type: string
           format: date-time
+          example: '2026-03-24T04:08:28.178Z'
         jenisKelamin:
           type: string
-          enum: [PRIA, WANITA]
+          enum: [LAKI_LAKI, PEREMPUAN]
+          example: 'LAKI_LAKI'
         status:
           type: string
-          enum: [AKTIF, TIDAK_AKTIF]
+          enum: [ACTIVE, INACTIVE, DELETED]
+          example: 'ACTIVE'
     PegawaiCreateDTO:
       type: object
       required:
@@ -147,29 +150,40 @@ components:
       properties:
         nik:
           type: string
+          example: '3302192206940001'
         namaLengkap:
           type: string
+          example: 'string'
         tanggalLahir:
           type: string
           format: date-time
+          example: '2026-03-24T04:08:28.178Z'
         jenisKelamin:
           type: string
-          enum: [PRIA, WANITA]
+          enum: [LAKI_LAKI, PEREMPUAN]
+          example: 'LAKI_LAKI'
         status:
           type: string
-          enum: [AKTIF, TIDAK_AKTIF]
+          enum: [ACTIVE, INACTIVE, DELETED]
+          example: 'ACTIVE'
         tempatLahirId:
           type: string
+          example: '0d133325-35af-46e6-adf5-a92e9a4ec282'
         agamaId:
           type: string
+          example: '691c756b-b1f4-4443-964f-830ae2d8c3f7'
         fileKTP:
           type: string
+          example: 'string'
         nip:
           type: string
+          example: 'string'
         npk:
           type: string
+          example: 'string'
         idBiometric:
           type: string
+          example: 'string'
     PegawaiUpdateDTO:
       type: object
       properties:
@@ -182,10 +196,10 @@ components:
           format: date-time
         jenisKelamin:
           type: string
-          enum: [PRIA, WANITA]
+          enum: [LAKI_LAKI, PEREMPUAN]
         status:
           type: string
-          enum: [AKTIF, TIDAK_AKTIF]
+          enum: [ACTIVE, INACTIVE, DELETED]
     PaginationMeta:
       type: object
       properties:

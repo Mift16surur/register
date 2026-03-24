@@ -58,3 +58,10 @@ enum StatusKepegawaian {
 
   @@schema("core")
 }
+
+enum JenisAlamat {
+  DOMISILI
+  KTP
+
+  @@schema("core")
+}
