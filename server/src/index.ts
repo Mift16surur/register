@@ -2,7 +2,7 @@ import express, { Request, Response } from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import swaggerUi from "swagger-ui-express";
-import { authSpec, hrisSpec, masterSpec, sdmkSpec, registerSpec, pasienSpec, combinedSpec } from "./core/swagger";
+import { authSpec, hrisSpec, masterSpec, sdmkSpec, registerSpec, pasienSpec, dokterSpec, combinedSpec } from "./core/swagger";
 import { requestLogger } from "./core/logger";
 import appRoutes from "./routes";
 
@@ -27,6 +27,7 @@ app.use("/api-docs/master", swaggerUi.serve, (req: any, res: any, next: any) => 
 app.use("/api-docs/sdmk", swaggerUi.serve, (req: any, res: any, next: any) => swaggerUi.setup(sdmkSpec)(req, res, next));
 app.use("/api-docs/register", swaggerUi.serve, (req: any, res: any, next: any) => swaggerUi.setup(registerSpec)(req, res, next));
 app.use("/api-docs/pasien", swaggerUi.serve, (req: any, res: any, next: any) => swaggerUi.setup(pasienSpec)(req, res, next));
+app.use("/api-docs/dokter", swaggerUi.serve, (req: any, res: any, next: any) => swaggerUi.setup(dokterSpec)(req, res, next));
 app.use("/api-docs", swaggerUi.serve, (req: any, res: any, next: any) => swaggerUi.setup(combinedSpec)(req, res, next));
 
 // Health check
@@ -43,4 +44,5 @@ app.listen(port, () => {
   console.log(`- SDMK: http://localhost:${port}/api-docs/sdmk`);
   console.log(`- Register: http://localhost:${port}/api-docs/register`);
   console.log(`- Pasien: http://localhost:${port}/api-docs/pasien`);
+  console.log(`- Dokter: http://localhost:${port}/api-docs/dokter`);
 });

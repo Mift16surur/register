@@ -1,0 +1,139 @@
+tags:
+  - name: Register IBS
+    description: IBS (Instalasi Bedah Sentral) registration module
+
+paths:
+  /api/register/ibs:
+    get:
+      summary: Retrieve all IBS registrations
+      tags: [Register IBS]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: string
+          description: Page number for pagination
+        - in: query
+          name: limit
+          schema:
+            type: string
+          description: Number of items per page
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Search term (No RM, ID Kunjungan, Patient Name, or Doctor Name)
+      responses:
+        200:
+          description: A list of IBS registrations.
+    post:
+      summary: Create a new IBS registration
+      tags: [Register IBS]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - noRm
+                - idKunjungan
+                - idJaminan
+                - idRuangAsal
+                - diagnosa
+                - idDokter
+              properties:
+                noRm: { type: string }
+                idKunjungan: { type: string }
+                idJaminan: { type: string }
+                idRuangAsal: { type: string }
+                diagnosa: { type: string }
+                idDokter: { type: string }
+                tindakanIbs:
+                  type: array
+                  items:
+                    type: object
+                    required:
+                      - tindakan
+                      - puasa
+                      - idOperator
+                      - jenisTindakan
+                      - waktuOperasi
+                      - konsulOperator
+                      - konsulAnestesi
+                    properties:
+                      tindakan: { type: string }
+                      puasa: { type: string, format: date-time }
+                      idOperator: { type: string }
+                      jenisTindakan: { type: string, enum: ["Baru", "Revisi"] }
+                      waktuOperasi: { type: string, format: date-time }
+                      konsulOperator: { type: string, enum: ["ACC", "Tidak_ACC", "Tunda", "Belum_konsul", "Konsul_belum_dijawab"] }
+                      konsulAnestesi: { type: string, enum: ["ACC", "Tidak_ACC", "Tunda", "Belum_konsul", "Konsul_belum_dijawab", "Local", "Non_GA"] }
+                      keterangan: { type: string }
+      responses:
+        201:
+          description: Created IBS registration successfully
+
+  /api/register/ibs/{id}:
+    get:
+      summary: Retrieve a single IBS registration by ID
+      tags: [Register IBS]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The registration ID
+      responses:
+        200:
+          description: IBS registration details
+        404:
+          description: Not found
+    patch:
+      summary: Update an existing IBS registration
+      tags: [Register IBS]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                noRm: { type: string }
+                idKunjungan: { type: string }
+                idJaminan: { type: string }
+                idRuangAsal: { type: string }
+                diagnosa: { type: string }
+                idDokter: { type: string }
+      responses:
+        200:
+          description: Updated successfully
+    delete:
+      summary: Delete an IBS registration
+      tags: [Register IBS]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: Deleted successfully

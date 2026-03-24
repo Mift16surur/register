@@ -50,7 +50,7 @@ model RegisterIgd {
 
 model Pasien {
     id            String    @id @default(uuid())
-    noRM          String?   @unique
+    noRM          String    @unique
     namaPasien    String?
     nik           String?
     tanggalLahir  DateTime?
@@ -68,6 +68,8 @@ model Pasien {
     createdAt     DateTime?
     updatedAt     DateTime?
     status        String?
+
+    registerIbs RegisterIbs[]
 
     @@schema("register")
 }
@@ -111,56 +113,6 @@ model Rujukan {
     @@schema("register")
 }
 
-model registerIbs {
-    id                      String    @id @default(uuid())
-    idKunjungan             String?   @unique
-    idTagihan               String?
-    idAsesmenMedis          String?
-    tanggalRencanaRanap     DateTime?
-    tanggalRegistrasi       DateTime?
-    tanggalPulang           DateTime?
-    noRM                    String?
-    namaPasien              String?
-    nik                     String?
-    tanggalLahir            DateTime?
-    umur                    Int?
-    jenisKelamin            String?
-    keteranganPasien        String?
-    hakKelasBPJS            String?
-    kelasKunjungan          String?
-    rsRujukanEksternal      String?
-    tanggalRujukanEksternal DateTime?
-    provinsi                String?
-    kota                    String?
-    kecamatan               String?
-    kelurahan               String?
-    alamatLengkap           String?
-    spesialis               String?
-    jaminan                 String?
-    noAsuransi              String?
-    noSEP                   String?
-    instalasi               String?
-    bed                     String?
-    ruangan                 String?
-    dokter                  String?
-    jadwalDokter            String?
-    poliklinik              String?
-    diagnosa                String?
-    diagnosaSekunder        String?
-    tindakan                String?
-    tindakanSekunder        String?
-    los                     Int?
-    statusHapus             Boolean?
-    statusBatal             Boolean?
-    tindakLanjut            String?
-    deletedDate             DateTime?
-    deletedUser             String?
-    createdAt               DateTime?
-    updatedAt               DateTime?
-
-    @@schema("register")
-}
-
 model Dokter {
     id          String    @id @default(uuid())
     nip         String    @unique
@@ -173,6 +125,73 @@ model Dokter {
 
     masterSpesialis MasterSpesialis @relation(fields: [idSpesialis], references: [id])
     pegawai         Pegawai         @relation(fields: [nip], references: [nip], onDelete: Cascade)
+    registerIbs     RegisterIbs[]
+    tindakanIbs     TindakanIbs[]
+
+    @@schema("register")
+}
+
+model RegisterIbs {
+    id          String @id @default(uuid())
+    noRm        String
+    idKunjungan String
+    idJaminan   String
+    idRuangAsal String
+    diagnosa    String
+    idDokter    String
+
+    jaminan     MasterJaminan @relation(fields: [idJaminan], references: [id])
+    unit        MasterUnit    @relation(fields: [idRuangAsal], references: [id])
+    dokter      Dokter        @relation(fields: [idDokter], references: [id])
+    pasien      Pasien        @relation(fields: [noRm], references: [noRM])
+    tindakanIbs TindakanIbs[]
+
+    @@schema("register")
+}
+
+model TindakanIbs {
+    id             String         @id @default(uuid())
+    idRegisterIbs  String
+    tindakan       String
+    puasa          DateTime
+    idOperator     String
+    jenisTindakan  JenisTindakan
+    waktuOperasi   DateTime
+    konsulOperator KonsulOperator
+    konsulAnestesi KonsulAnestesi
+    keterangan     String
+
+    registerIbs RegisterIbs @relation(fields: [idRegisterIbs], references: [id])
+    operator    Dokter      @relation(fields: [idOperator], references: [id])
+
+    @@schema("register")
+}
+
+enum JenisTindakan {
+    Baru
+    Revisi
+
+    @@schema("register")
+}
+
+enum KonsulOperator {
+    ACC
+    Tidak_ACC
+    Tunda
+    Belum_konsul
+    Konsul_belum_dijawab
+
+    @@schema("register")
+}
+
+enum KonsulAnestesi {
+    ACC
+    Tidak_ACC
+    Tunda
+    Belum_konsul
+    Konsul_belum_dijawab
+    Local
+    Non_GA
 
     @@schema("register")
 }

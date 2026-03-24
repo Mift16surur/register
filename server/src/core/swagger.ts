@@ -87,6 +87,12 @@ export const pasienSpec = createSpec(
   ['../docs/pasien/**/*.yaml']
 );
 
+export const dokterSpec = createSpec(
+  'Superapps Dokter API',
+  'Doctor data management module.',
+  ['../docs/dokter/**/*.yaml']
+);
+
 
 export const combinedSpec = createSpec(
   'Superapps Full API',

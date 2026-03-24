@@ -7,6 +7,8 @@ import pasienRoutes from '../modules/pasien/pasien.route';
 import sdmkRoutes from '../modules/sdmk/sdmk.route';
 import perujukRoutes from '../modules/register/masterPerujuk/perujuk.route';
 import rujukanRoutes from '../modules/register/rujukan/rujukan.route';
+import dokterRoutes from '../modules/dokter/dokter.route';
+import ibsRoutes from '../modules/register/ibs/ibs.route';
 // import { ... } from ... ; // Future main modules like 'register' go here
 
 const router = Router();
@@ -19,5 +21,7 @@ router.use('/pasien', pasienRoutes);
 router.use('/sdmk', sdmkRoutes);
 router.use('/register/perujuk', perujukRoutes);
 router.use('/register/rujukan', rujukanRoutes);
+router.use('/register/ibs', ibsRoutes);
+router.use('/dokter', dokterRoutes);
 
 export default router;
