@@ -13,7 +13,7 @@ model Pegawai {
   agamaId       String?
   fileKTP       String?
   status        StatusRecord
-  nip           String?
+  nip           String?      @unique
   npk           String?
   idBiometric   String?
 
@@ -31,6 +31,7 @@ model Pegawai {
   pekerjaan         Pekerjaan[]
   riwayatMCU        RiwayatMCU[]
   kontakLainnya     KontakLainnya[]
+  dokter            Dokter?
 
   @@schema("core")
 }
