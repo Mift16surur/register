@@ -173,7 +173,7 @@ model AlamatPegawai {
   provinsiId    String
   kotaId        String
   alamat        String
-  jenisAlamatId String
+  jenisAlamat JenisAlamat
 
   pegawai Pegawai @relation(fields: [idPegawai], references: [id], onDelete: Cascade)
 
