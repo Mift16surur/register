@@ -1,0 +1,108 @@
+tags:
+  - name: Dokter
+    description: Doctor data management routes
+
+paths:
+  /api/dokter:
+    get:
+      summary: Retrieve all doctors
+      tags: [Dokter]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: query
+          name: page
+          schema:
+            type: string
+          description: Page number for pagination
+        - in: query
+          name: limit
+          schema:
+            type: string
+          description: Number of items per page
+        - in: query
+          name: search
+          schema:
+            type: string
+          description: Search term (NIP, name, or specialty)
+      responses:
+        200:
+          description: A list of doctors.
+    post:
+      summary: Create a new doctor
+      tags: [Dokter]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - nip
+                - idSpesialis
+              properties:
+                nip: { type: string }
+                idSpesialis: { type: string }
+                status: { type: string, example: "Active" }
+      responses:
+        201:
+          description: Created doctor successfully
+
+  /api/dokter/{id}:
+    get:
+      summary: Retrieve a single doctor by ID
+      tags: [Dokter]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The doctor ID
+      responses:
+        200:
+          description: Doctor details
+        404:
+          description: Doctor not found
+    patch:
+      summary: Update an existing doctor
+      tags: [Dokter]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nip: { type: string }
+                idSpesialis: { type: string }
+                status: { type: string }
+      responses:
+        200:
+          description: Doctor updated
+    delete:
+      summary: Delete a doctor
+      tags: [Dokter]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        200:
+          description: Doctor deleted

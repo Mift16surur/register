@@ -26,9 +26,10 @@ model MasterJabatan {
 }
 
 model MasterUnit {
-  id        String      @id @default(uuid())
-  desc      String
-  pekerjaan Pekerjaan[]
+  id          String        @id @default(uuid())
+  desc        String
+  pekerjaan   Pekerjaan[]
+  registerIbs RegisterIbs[]
 
   @@schema("master")
 }
@@ -74,8 +75,9 @@ model MasterSpesialis {
 }
 
 model MasterJaminan {
-  id   String @id @default(uuid())
-  desc String
+  id          String        @id @default(uuid())
+  desc        String
+  registerIbs RegisterIbs[]
 
   @@schema("master")
 }

@@ -6,7 +6,7 @@ const validMasters: string[] = [
   'masterTempatLahir', 'masterAgama', 'masterJabatan', 'masterUnit',
   'masterPendidikan', 'masterHubungan', 'masterPenyakit', 'masterParameterMCU',
   'masterProvinsi', 'masterKota', 'masterJenisAlamat',
-  'masterVaksin', 'masterSertifikasi', 'masterJenisSurat'
+  'masterVaksin', 'masterSertifikasi', 'masterJenisSurat', 'masterJaminan', 'masterSpesialis'
 ];
 
 const validateModel = (req: Request, res: Response): string | null => {
