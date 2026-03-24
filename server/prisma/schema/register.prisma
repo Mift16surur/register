@@ -93,6 +93,7 @@ model masterPerujuk {
 
 model Rujukan {
     id               String    @id @default(uuid())
+    idKunjungan      String?   @unique
     instalasiPerujuk String?
     namaPasien       String?
     riwayatTerapi    String?
@@ -106,6 +107,72 @@ model Rujukan {
     createdAt        DateTime?
     updatedAt        DateTime?
     status           String?
+
+    @@schema("register")
+}
+
+model registerIbs {
+    id                      String    @id @default(uuid())
+    idKunjungan             String?   @unique
+    idTagihan               String?
+    idAsesmenMedis          String?
+    tanggalRencanaRanap     DateTime?
+    tanggalRegistrasi       DateTime?
+    tanggalPulang           DateTime?
+    noRM                    String?
+    namaPasien              String?
+    nik                     String?
+    tanggalLahir            DateTime?
+    umur                    Int?
+    jenisKelamin            String?
+    keteranganPasien        String?
+    hakKelasBPJS            String?
+    kelasKunjungan          String?
+    rsRujukanEksternal      String?
+    tanggalRujukanEksternal DateTime?
+    provinsi                String?
+    kota                    String?
+    kecamatan               String?
+    kelurahan               String?
+    alamatLengkap           String?
+    spesialis               String?
+    jaminan                 String?
+    noAsuransi              String?
+    noSEP                   String?
+    instalasi               String?
+    bed                     String?
+    ruangan                 String?
+    dokter                  String?
+    jadwalDokter            String?
+    poliklinik              String?
+    diagnosa                String?
+    diagnosaSekunder        String?
+    tindakan                String?
+    tindakanSekunder        String?
+    los                     Int?
+    statusHapus             Boolean?
+    statusBatal             Boolean?
+    tindakLanjut            String?
+    deletedDate             DateTime?
+    deletedUser             String?
+    createdAt               DateTime?
+    updatedAt               DateTime?
+
+    @@schema("register")
+}
+
+model Dokter {
+    id          String    @id @default(uuid())
+    nip         String    @unique
+    idSpesialis String
+    deletedDate DateTime?
+    deletedUser String?
+    createdAt   DateTime?
+    updatedAt   DateTime?
+    status      String?
+
+    masterSpesialis MasterSpesialis @relation(fields: [idSpesialis], references: [id])
+    pegawai         Pegawai         @relation(fields: [nip], references: [nip], onDelete: Cascade)
 
     @@schema("register")
 }

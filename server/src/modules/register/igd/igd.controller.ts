@@ -80,3 +80,16 @@ export const importExcel = async (req: Request, res: Response): Promise<void> =>
     res.status(500).json({ message: 'Error importing Excel data', error: error.message || error });
   }
 };
+export const checkReferral = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const idKunjungan = req.params.idKunjungan as string;
+    if (!idKunjungan) {
+       res.status(400).json({ message: 'idKunjungan is required' });
+       return;
+    }
+    const result = await igdService.checkReferralStatus(idKunjungan);
+    res.status(200).json(result);
+  } catch (error: any) {
+    res.status(500).json({ message: 'Error checking referral status', error: error.message || error });
+  }
+};

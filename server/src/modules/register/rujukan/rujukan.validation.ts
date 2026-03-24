@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const rujukanCreateSchema = z.object({
+  idKunjungan: z.string().optional().nullable(),
   instalasiPerujuk: z.string().optional().nullable(),
   namaPasien: z.string().optional().nullable(),
   riwayatTerapi: z.string().optional().nullable(),

@@ -8,6 +8,7 @@ export interface RujukanQueryRequest {
   limit?: string;
   search?: string;
   status?: string;
+  idKunjungan?: string;
   [key: string]: any;
 }
 

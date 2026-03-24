@@ -83,6 +83,30 @@ paths:
         200:
           description: Registration deleted
 
+  /api/register/igd/verify-rujukan/{idKunjungan}:
+    get:
+      summary: Verify if an IGD patient is a referral
+      tags: [Register IGD]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: idKunjungan
+          required: true
+          schema:
+            type: string
+          description: The kunjungan ID to check
+      responses:
+        200:
+          description: Verification result
+          content:
+            application/json:
+              example:
+                isReferral: true
+                data: { id: "...", idKunjungan: "..." }
+        500:
+          description: Error checking status
+
   /api/register/igd/import:
     post:
       summary: Import IGD registrations via Excel/CSV

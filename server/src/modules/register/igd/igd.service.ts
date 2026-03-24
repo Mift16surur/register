@@ -7,10 +7,31 @@ import * as xlsx from 'xlsx';
 
 export const getAllIgd = async (query: RegisterIgdQueryRequest): Promise<RegisterIgdResponse> => {
   const result = await igdRepository.findMany(query as PaginationQuery);
+  
+  // Extract idKunjungan and fetch matching Rujukan records
+  const idKunjungans = result.data.map(item => item.idKunjungan).filter(id => !!id) as string[];
+  const rujukanList = await prisma.rujukan.findMany({
+    where: { idKunjungan: { in: idKunjungans } }
+  });
+
+  // Create a map for quick lookup
+  const rujukanMap = new Map();
+  rujukanList.forEach(r => rujukanMap.set(r.idKunjungan, r));
+
+  // Merge data
+  const mergedData = result.data.map(item => {
+    const rujukan = rujukanMap.get(item.idKunjungan);
+    return {
+      ...item,
+      isReferral: !!rujukan,
+      referralFrom: rujukan?.instalasiPerujuk || null,
+    };
+  });
+
   return {
     status: 200,
     message: 'Data berhasil diambil',
-    data: result.data,
+    data: mergedData as any,
     total: result.meta.total,
     page: result.meta.page,
     limit: result.meta.limit,
@@ -18,7 +39,21 @@ export const getAllIgd = async (query: RegisterIgdQueryRequest): Promise<Registe
 };
 
 export const getIgdById = async (id: string) => {
-  return await igdRepository.findById(id);
+  const item = await igdRepository.findById(id);
+  if (!item) return null;
+
+  let rujukan = null;
+  if (item.idKunjungan) {
+    rujukan = await prisma.rujukan.findUnique({
+      where: { idKunjungan: item.idKunjungan }
+    });
+  }
+
+  return {
+    ...item,
+    isReferral: !!rujukan,
+    referralFrom: rujukan?.instalasiPerujuk || null,
+  };
 };
 
 export const createIgd = async (data: RegisterIgdCreateDTO) => {
@@ -218,4 +253,15 @@ export const importFromExcel = async (fileBuffer: Buffer) => {
     return detail;
   }
   return { count: 0, message: 'Tidak ada data valid yang bisa diimport' };
+};
+export const checkReferralStatus = async (idKunjungan: string) => {
+  const rujukan = await prisma.rujukan.findUnique({
+    // @ts-ignore
+    where: { idKunjungan }
+  });
+
+  return {
+    isReferral: !!rujukan,
+    data: rujukan || null
+  };
 };

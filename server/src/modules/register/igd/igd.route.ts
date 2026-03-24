@@ -17,6 +17,7 @@ router.put('/:id', igdController.update);
 
 router.delete('/:id', igdController.remove);
 
+router.get('/verify-rujukan/:idKunjungan', igdController.checkReferral);
 router.post('/import', upload.single('file'), igdController.importExcel);
 
 export default router;

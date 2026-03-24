@@ -4,7 +4,7 @@ tags:
     description: |
       Master data management. Parameter `:modelName` diisi dengan nama tabel master (case-sensitive):
       `MasterTempatLahir`, `MasterAgama`, `MasterJabatan`, `MasterUnit`,
-      `MasterPendidikan`, `MasterHubungan`, `MasterPenyakit`, `MasterParameterMCU`
+      `MasterPendidikan`, `MasterHubungan`, `MasterPenyakit`, `MasterParameterMCU`, `MasterSpesialis`, `MasterJaminan`
 
 components:
   schemas:

@@ -63,3 +63,19 @@ model MasterParameterMCU {
 
   @@schema("master")
 }
+
+model MasterSpesialis {
+  id   String @id @default(uuid())
+  desc String
+
+  dokters Dokter[]
+
+  @@schema("master")
+}
+
+model MasterJaminan {
+  id   String @id @default(uuid())
+  desc String
+
+  @@schema("master")
+}

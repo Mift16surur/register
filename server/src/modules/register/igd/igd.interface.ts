@@ -10,11 +10,17 @@ export interface RegisterIgdQueryRequest {
   [key: string]: any;
 }
 
+export interface RegisterIgdWithReferral extends RegisterIgd {
+  isReferral: boolean;
+  referralFrom: string | null;
+}
+
 export interface RegisterIgdResponse {
   status?: number;
   message?: string;
-  data: RegisterIgd[];
+  data: RegisterIgdWithReferral[];
   total: number;
   page: number;
   limit: number;
 }
+
