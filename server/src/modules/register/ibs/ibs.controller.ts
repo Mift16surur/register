@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import * as ibsService from './ibs.service';
-import { ibsCreateSchema, ibsUpdateSchema } from './ibs.validation';
+import { ibsCreateSchema, ibsUpdateSchema, ibsUpdateStatusSchema } from './ibs.validation';
 import { RegisterIbsCreateDTO, RegisterIbsUpdateDTO } from './ibs.interface';
 
 export const getAll = async (req: Request, res: Response): Promise<void> => {
@@ -48,6 +48,22 @@ export const update = async (req: Request, res: Response): Promise<void> => {
        res.status(400).json({ message: 'Validation error', errors: error.errors });
     } else {
        res.status(500).json({ message: 'Error updating IBS data', error: error.message || error });
+    }
+  }
+};
+
+export const updateStatus = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const parsedData = ibsUpdateStatusSchema.parse(req.body);
+    const data = await ibsService.updateIbsStatus(req.params.id as string, parsedData.statusOp);
+    res.status(200).json(data);
+  } catch (error: any) {
+    if (error.message === 'Data not found') {
+       res.status(404).json({ message: error.message });
+    } else if (error.errors) {
+       res.status(400).json({ message: 'Validation error', errors: error.errors });
+    } else {
+       res.status(500).json({ message: 'Error updating IBS status', error: error.message || error });
     }
   }
 };

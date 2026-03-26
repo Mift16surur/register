@@ -20,9 +20,10 @@ export const getIbsById = async (id: string) => {
 };
 
 export const createIbs = async (data: RegisterIbsCreateDTO) => {
-  const formattedData: any = {
+  const formattedData: Prisma.RegisterIbsCreateInput = {
     idKunjungan: data.idKunjungan,
     diagnosa: data.diagnosa,
+    statusOp: data.statusOp,
     jaminan: {
       connect: { id: data.idJaminan }
     },
@@ -57,9 +58,10 @@ export const updateIbs = async (id: string, data: Partial<RegisterIbsCreateDTO>)
   const existing = await ibsRepository.findById(id);
   if (!existing) throw new Error('Data not found');
 
-  const formattedData: any = {
+  const formattedData: Prisma.RegisterIbsUpdateInput = {
     idKunjungan: data.idKunjungan,
     diagnosa: data.diagnosa,
+    statusOp: data.statusOp,
     jaminan: data.idJaminan ? {
       connect: { id: data.idJaminan }
     } : undefined,
@@ -74,6 +76,12 @@ export const updateIbs = async (id: string, data: Partial<RegisterIbsCreateDTO>)
     } : undefined,
   };
   return await ibsRepository.update(id, formattedData);
+};
+
+export const updateIbsStatus = async (id: string, statusOp: any) => {
+  const existing = await ibsRepository.findById(id);
+  if (!existing) throw new Error('Data not found');
+  return await ibsRepository.update(id, { statusOp });
 };
 
 export const deleteIbs = async (id: string) => {

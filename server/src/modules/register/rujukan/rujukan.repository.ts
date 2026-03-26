@@ -13,7 +13,7 @@ export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<
       { instalasiPerujuk: { contains: query.search, mode: 'insensitive' } },
       { ulasan: { contains: query.search, mode: 'insensitive' } },
     ] : undefined,
-    status: (query as any).status || undefined,
+    status: (query as any).status !== undefined ? Number((query as any).status) : 1,
   };
 
   const [data, total] = await Promise.all([
@@ -38,8 +38,8 @@ export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<
 };
 
 export const findById = async (id: string): Promise<Rujukan | null> => {
-  return await prisma.rujukan.findUnique({
-    where: { id },
+  return await prisma.rujukan.findFirst({
+    where: { id, status: 1 },
   });
 };
 
@@ -63,7 +63,11 @@ export const update = async (id: string, data: Prisma.RujukanUpdateInput): Promi
 };
 
 export const remove = async (id: string): Promise<Rujukan> => {
-  return await prisma.rujukan.delete({
-    where: { id }
+  return await prisma.rujukan.update({
+    where: { id },
+    data: {
+        status: 0,
+        deletedDate: new Date()
+    }
   });
 };

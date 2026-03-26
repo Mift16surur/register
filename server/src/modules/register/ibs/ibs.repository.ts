@@ -7,7 +7,9 @@ export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<
   const limit = Number(query.limit) || 10;
   const skip = (page - 1) * limit;
 
-  const where: any = {
+  const where: Prisma.RegisterIbsWhereInput = {
+    status: 1,
+    statusOp: (query as any).statusOp || undefined,
     OR: query.search ? [
       { noRm: { contains: query.search, mode: 'insensitive' } },
       { idKunjungan: { contains: query.search, mode: 'insensitive' } },
@@ -42,7 +44,7 @@ export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<
             }
         },
         tindakanIbs: true
-      } as any,
+      },
       orderBy: { id: 'desc' }
     }),
     prisma.registerIbs.count({ where })
@@ -60,8 +62,8 @@ export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<
 };
 
 export const findById = async (id: string): Promise<any | null> => {
-  return await prisma.registerIbs.findUnique({
-    where: { id },
+  return await prisma.registerIbs.findFirst({
+    where: { id, status: 1 },
     include: {
         pasien: true,
         jaminan: true,
@@ -73,7 +75,7 @@ export const findById = async (id: string): Promise<any | null> => {
             }
         },
         tindakanIbs: true
-    } as any
+    }
   });
 };
 
@@ -91,7 +93,11 @@ export const update = async (id: string, data: Prisma.RegisterIbsUpdateInput): P
 };
 
 export const remove = async (id: string): Promise<RegisterIbs> => {
-  return await prisma.registerIbs.delete({
-    where: { id }
+  return await prisma.registerIbs.update({
+    where: { id },
+    data: {
+        status: 0,
+        deletedDate: new Date()
+    }
   });
 };

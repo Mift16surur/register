@@ -15,6 +15,7 @@ export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<
       { kota: { contains: query.search, mode: 'insensitive' } },
       { provinsi: { contains: query.search, mode: 'insensitive' } },
     ] : undefined,
+    status: 1,
   };
 
   const [data, total] = await Promise.all([
@@ -39,8 +40,8 @@ export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<
 };
 
 export const findById = async (id: string): Promise<masterPerujuk | null> => {
-  return await prisma.masterPerujuk.findUnique({
-    where: { id },
+  return await prisma.masterPerujuk.findFirst({
+    where: { id, status: 1 },
   });
 };
 
@@ -64,7 +65,11 @@ export const update = async (id: string, data: Prisma.masterPerujukUpdateInput):
 };
 
 export const remove = async (id: string): Promise<masterPerujuk> => {
-  return await prisma.masterPerujuk.delete({
-    where: { id }
+  return await prisma.masterPerujuk.update({
+    where: { id },
+    data: {
+        status: 0,
+        deletedDate: new Date()
+    }
   });
 };

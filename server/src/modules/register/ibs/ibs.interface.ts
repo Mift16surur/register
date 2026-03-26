@@ -1,4 +1,4 @@
-import { RegisterIbs } from '@prisma/client';
+import { RegisterIbs, StatusOperasi } from '@prisma/client';
 
 export interface TindakanIbsCreateDTO {
   tindakan: string;
@@ -18,6 +18,7 @@ export interface RegisterIbsCreateDTO {
   idRuangAsal: string;
   diagnosa: string;
   idDokter: string;
+  statusOp?: StatusOperasi;
   tindakanIbs?: TindakanIbsCreateDTO[];
 }
 
@@ -27,6 +28,7 @@ export interface RegisterIbsQueryRequest {
   page?: number;
   limit?: number;
   search?: string;
+  statusOp?: StatusOperasi;
 }
 
 export interface RegisterIbsResponse {

@@ -8,6 +8,7 @@ export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<
   const skip = (page - 1) * limit;
 
   const where: Prisma.DokterWhereInput = {
+    status: 1,
     OR: query.search ? [
       { nip: { contains: query.search, mode: 'insensitive' } },
       { 
@@ -56,8 +57,8 @@ export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<
 };
 
 export const findById = async (id: string): Promise<any | null> => {
-  return await prisma.dokter.findUnique({
-    where: { id },
+  return await prisma.dokter.findFirst({
+    where: { id, status: 1 },
     include: {
       pegawai: true,
       masterSpesialis: true
@@ -79,7 +80,11 @@ export const update = async (id: string, data: Prisma.DokterUpdateInput): Promis
 };
 
 export const remove = async (id: string): Promise<Dokter> => {
-  return await prisma.dokter.delete({
-    where: { id }
+  return await prisma.dokter.update({
+    where: { id },
+    data: {
+        status: 0,
+        deletedDate: new Date()
+    }
   });
 };

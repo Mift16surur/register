@@ -25,6 +25,12 @@ paths:
           schema:
             type: string
           description: Search term (No RM, ID Kunjungan, Patient Name, or Doctor Name)
+        - in: query
+          name: statusOp
+          schema:
+            type: string
+            enum: [Rencana_Operasi, Transit, Proses_Operasi, Tunda, Recovery, Batal, Selesai]
+          description: Filter by operation status
       responses:
         200:
           description: A list of IBS registrations.
@@ -53,6 +59,10 @@ paths:
                 idRuangAsal: { type: string }
                 diagnosa: { type: string }
                 idDokter: { type: string }
+                statusOp:
+                  type: string
+                  enum: [Rencana_Operasi, Transit, Proses_Operasi, Tunda, Recovery, Batal, Selesai]
+                  default: Rencana_Operasi
                 tindakanIbs:
                   type: array
                   items:
@@ -120,6 +130,9 @@ paths:
                 idRuangAsal: { type: string }
                 diagnosa: { type: string }
                 idDokter: { type: string }
+                statusOp:
+                  type: string
+                  enum: [Rencana_Operasi, Transit, Proses_Operasi, Tunda, Recovery, Batal, Selesai]
       responses:
         200:
           description: Updated successfully
@@ -137,3 +150,36 @@ paths:
       responses:
         200:
           description: Deleted successfully
+
+  /api/register/ibs/{id}/status:
+    patch:
+      summary: Update the operation status of an IBS registration
+      tags: [Register IBS]
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: The registration ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - statusOp
+              properties:
+                statusOp:
+                  type: string
+                  enum: [Rencana_Operasi, Transit, Proses_Operasi, Tunda, Recovery, Batal, Selesai]
+      responses:
+        200:
+          description: Status updated successfully
+        400:
+          description: Validation error
+        404:
+          description: Not found

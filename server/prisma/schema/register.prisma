@@ -44,6 +44,7 @@ model RegisterIgd {
     deletedUser             String?
     createdAt               DateTime?
     updatedAt               DateTime?
+    status                  Int       @default(1)
 
     @@schema("register")
 }
@@ -67,7 +68,7 @@ model Pasien {
     deletedUser   String?
     createdAt     DateTime?
     updatedAt     DateTime?
-    status        String?
+    status        Int       @default(1)
 
     registerIbs RegisterIbs[]
 
@@ -88,7 +89,7 @@ model masterPerujuk {
     deletedUser String?
     createdAt   DateTime?
     updatedAt   DateTime?
-    status      String?
+    status      Int       @default(1)
 
     @@schema("register")
 }
@@ -108,7 +109,7 @@ model Rujukan {
     deletedUser      String?
     createdAt        DateTime?
     updatedAt        DateTime?
-    status           String?
+    status           Int       @default(1)
 
     @@schema("register")
 }
@@ -121,7 +122,7 @@ model Dokter {
     deletedUser String?
     createdAt   DateTime?
     updatedAt   DateTime?
-    status      String?
+    status      Int       @default(1)
 
     masterSpesialis MasterSpesialis @relation(fields: [idSpesialis], references: [id])
     pegawai         Pegawai         @relation(fields: [nip], references: [nip], onDelete: Cascade)
@@ -132,13 +133,19 @@ model Dokter {
 }
 
 model RegisterIbs {
-    id          String @id @default(uuid())
+    id          String        @id @default(uuid())
     noRm        String
     idKunjungan String
     idJaminan   String
     idRuangAsal String
     diagnosa    String
     idDokter    String
+    statusOp    StatusOperasi @default(Rencana_Operasi)
+    deletedDate DateTime?
+    deletedUser String?
+    createdAt   DateTime?
+    updatedAt   DateTime?
+    status      Int           @default(1) //untuk status aktif/tidak
 
     jaminan     MasterJaminan @relation(fields: [idJaminan], references: [id])
     unit        MasterUnit    @relation(fields: [idRuangAsal], references: [id])
@@ -192,6 +199,18 @@ enum KonsulAnestesi {
     Konsul_belum_dijawab
     Local
     Non_GA
+
+    @@schema("register")
+}
+
+enum StatusOperasi {
+    Rencana_Operasi
+    Transit
+    Proses_Operasi
+    Tunda
+    Recovery
+    Batal
+    Selesai
 
     @@schema("register")
 }
