@@ -11,4 +11,11 @@ export const sidebarData = [
     icon: "SquareLibrary",
     path: "/register",
   },
+  {
+    id: 3,
+    title: "Master Data",
+    icon: "Settings",
+    path: "/master",
+  },
+  
 ];

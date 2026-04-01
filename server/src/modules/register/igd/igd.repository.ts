@@ -4,8 +4,8 @@ import { PaginationQuery, PaginatedResult } from '../../../shared/interfaces/pag
 
 export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<RegisterIgd>> => {
   const page = Number(query.page) || 1;
-  const limit = Number(query.limit) || 10;
-  const skip = (page - 1) * limit;
+  const limit = query.limit ? Number(query.limit) : undefined;
+  const skip = limit ? (page - 1) * limit : undefined;
 
   const where: Prisma.RegisterIgdWhereInput = {
     status: 1,
@@ -31,8 +31,8 @@ export const findMany = async (query: PaginationQuery): Promise<PaginatedResult<
     meta: {
       total,
       page,
-      limit,
-      totalPages: Math.ceil(total / limit)
+      limit: limit || total,
+      totalPages: limit ? Math.ceil(total / limit) : 1
     }
   };
 };

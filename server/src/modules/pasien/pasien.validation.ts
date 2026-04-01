@@ -14,7 +14,7 @@ export const pasienCreateSchema = z.object({
   alamatLengkap: z.string().optional().nullable(),
   jaminan: z.string().optional().nullable(),
   noAsuransi: z.string().optional().nullable(),
-  status: z.string().optional().nullable(),
+  status: z.coerce.number().optional().nullable(),
 });
 
 export const pasienUpdateSchema = pasienCreateSchema.partial();

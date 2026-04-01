@@ -25,7 +25,7 @@ export const getById = async (req: Request, res: Response): Promise<void> => {
 export const create = async (req: Request, res: Response): Promise<void> => {
   try {
     const parsedData = pasienCreateSchema.parse(req.body);
-    const data = await pasienService.createPasien(parsedData as PasienCreateDTO);
+    const data = await pasienService.createPasien(parsedData as unknown as PasienCreateDTO);
     res.status(201).json(data);
   } catch (error: any) {
     if (error.errors) {
@@ -39,7 +39,7 @@ export const create = async (req: Request, res: Response): Promise<void> => {
 export const update = async (req: Request, res: Response): Promise<void> => {
   try {
     const parsedData = pasienUpdateSchema.parse(req.body);
-    const data = await pasienService.updatePasien(req.params.id as string, parsedData as PasienUpdateDTO);
+    const data = await pasienService.updatePasien(req.params.id as string, parsedData as unknown as PasienUpdateDTO);
     res.status(200).json(data);
   } catch (error: any) {
     if (error.message === 'Data not found') {
