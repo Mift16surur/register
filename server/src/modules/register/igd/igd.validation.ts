@@ -40,7 +40,7 @@ export const registerIgdCreateSchema = z.object({
   los: z.number().optional().nullable(),
   statusHapus: z.boolean().optional().nullable(),
   statusBatal: z.boolean().optional().nullable(),
-  tindakLanjut: z.string().optional().nullable(),
+  tindakLanjut: z.number().optional().nullable(),
 });
 
 export const registerIgdUpdateSchema = registerIgdCreateSchema.partial();

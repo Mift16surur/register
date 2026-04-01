@@ -21,7 +21,7 @@ export const getDokterById = async (id: string) => {
 
 export const createDokter = async (data: DokterCreateDTO) => {
   const formattedData: Prisma.DokterCreateInput = {
-    status: data.status || 'Active',
+    status: data.status || 1,
     masterSpesialis: {
       connect: { id: data.idSpesialis }
     },

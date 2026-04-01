@@ -9,7 +9,7 @@ export const perujukCreateSchema = z.object({
   provinsi: z.string().optional().nullable(),
   longitude: z.string().optional().nullable(),
   latitude: z.string().optional().nullable(),
-  status: z.string().optional().nullable(),
+  status: z.number().optional().nullable(),
 });
 
 export const perujukUpdateSchema = perujukCreateSchema.partial();

@@ -20,6 +20,7 @@ export const ibsCreateSchema = z.object({
   idDokter: z.string().min(1, 'ID Dokter is required'),
   statusOp: z.enum(['Rencana_Operasi', 'Transit', 'Proses_Operasi', 'Tunda', 'Recovery', 'Batal', 'Selesai']).optional().default('Rencana_Operasi'),
   tindakanIbs: z.array(tindakanIbsSchema).optional(),
+  status: z.number().optional().default(1),
 });
 
 export const ibsUpdateSchema = ibsCreateSchema.partial();
