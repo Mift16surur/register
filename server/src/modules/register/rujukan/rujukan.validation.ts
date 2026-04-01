@@ -10,7 +10,7 @@ export const rujukanCreateSchema = z.object({
   noHp: z.string().optional().nullable(),
   ratting: z.number().optional().nullable(),
   ulasan: z.string().optional().nullable(),
-  status: z.string().optional().nullable(),
+  status: z.number().optional().nullable(),
 });
 
 export const rujukanUpdateSchema = rujukanCreateSchema.partial();

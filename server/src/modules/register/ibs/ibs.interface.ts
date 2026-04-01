@@ -20,6 +20,7 @@ export interface RegisterIbsCreateDTO {
   idDokter: string;
   statusOp?: StatusOperasi;
   tindakanIbs?: TindakanIbsCreateDTO[];
+  status?: number;
 }
 
 export interface RegisterIbsUpdateDTO extends Partial<RegisterIbsCreateDTO> {}

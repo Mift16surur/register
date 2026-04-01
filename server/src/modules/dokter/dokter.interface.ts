@@ -3,7 +3,7 @@ import { Dokter } from '@prisma/client';
 export interface DokterCreateDTO {
   nip: string;
   idSpesialis: string;
-  status?: string;
+  status?: number;
 }
 
 export interface DokterUpdateDTO extends Partial<DokterCreateDTO> {}
