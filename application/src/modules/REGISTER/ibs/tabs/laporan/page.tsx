@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   FileText,
@@ -14,7 +14,7 @@ import {
 
 export default function LaporanIBSPage() {
   return (
-    <div className="min-h-screen bg-[#f8fafc] p-6 lg:p-10 w-full animate-in fade-in duration-700">
+    <div className="min-h-screen bg-[#f8fafc] dark:bg-gray-950 p-6 lg:p-10 w-full animate-in fade-in duration-700">
       {/* HEADER SECTION */}
       <div className="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
         <div className="flex items-center gap-4">
@@ -22,17 +22,17 @@ export default function LaporanIBSPage() {
             <FileText size={28} />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-slate-800 tracking-tight">
+            <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">
               Laporan Tindakan IBS
             </h1>
-            <p className="text-sm text-slate-500 font-medium">
+            <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">
               Rekapitulasi data operasional Instalasi Bedah Sentral
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
-          <button className="flex items-center gap-2 bg-white border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 transition-all shadow-sm">
+          <button className="flex items-center gap-2 bg-white dark:bg-gray-900 border border-slate-200 px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 dark:bg-gray-800 dark:hover:bg-gray-700 transition-all shadow-sm">
             <Printer size={18} />
             Cetak Laporan
           </button>
@@ -44,7 +44,7 @@ export default function LaporanIBSPage() {
       </div>
 
       {/* FILTER PANEL */}
-      <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 mb-8">
+      <div className="bg-white dark:bg-gray-900 p-6 rounded-3xl shadow-sm border border-slate-200 mb-8">
         <div className="flex items-center gap-2 mb-4 text-slate-800">
           <Filter size={18} className="text-blue-600" />
           <h2 className="font-bold text-sm uppercase tracking-wider">
@@ -64,7 +64,7 @@ export default function LaporanIBSPage() {
               />
               <input
                 type="date"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -80,7 +80,7 @@ export default function LaporanIBSPage() {
               />
               <input
                 type="date"
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function LaporanIBSPage() {
               <input
                 type="text"
                 placeholder="Masukkan kata kunci..."
-                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-gray-800 border border-slate-200 dark:border-gray-700 rounded-xl text-sm focus:ring-2 focus:ring-blue-500/10 focus:border-blue-500 outline-none transition-all"
               />
             </div>
           </div>
@@ -134,7 +134,7 @@ export default function LaporanIBSPage() {
         ].map((stat, i) => (
           <div
             key={i}
-            className="bg-white p-5 rounded-3xl border border-slate-200 flex items-center justify-between shadow-sm"
+            className="bg-white dark:bg-gray-900 p-5 rounded-3xl border border-slate-200 flex items-center justify-between shadow-sm"
           >
             <div>
               <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">
@@ -152,29 +152,29 @@ export default function LaporanIBSPage() {
       </div>
 
       {/* DATA TABLE */}
-      <div className="bg-white rounded-[2rem] shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-white dark:bg-gray-900 rounded-[2rem] shadow-sm border border-slate-200 dark:border-gray-700 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/80 border-b border-slate-100">
-                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+              <tr className="bg-slate-50/80 dark:bg-gray-800/60 border-b border-slate-100 dark:border-gray-800">
+                <th className="px-8 py-5 text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em]">
                   Data Pasien
                 </th>
-                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                <th className="px-8 py-5 text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em]">
                   Tindakan Medis
                 </th>
-                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
+                <th className="px-8 py-5 text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em]">
                   Waktu Selesai
                 </th>
-                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">
+                <th className="px-8 py-5 text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] text-center">
                   Status
                 </th>
-                <th className="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] text-right">
+                <th className="px-8 py-5 text-[10px] font-black text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em] text-right">
                   Detail
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
+            <tbody className="divide-y divide-slate-50 dark:divide-gray-800">
               {[1, 2, 3, 4, 5].map((item) => (
                 <tr
                   key={item}
@@ -186,7 +186,7 @@ export default function LaporanIBSPage() {
                         <User size={18} />
                       </div>
                       <div>
-                        <div className="font-bold text-slate-800">
+                        <div className="font-bold text-slate-800 dark:text-white">
                           BUDI SANTOSO {item}
                         </div>
                         <div className="text-[10px] font-bold text-slate-400 tracking-wider uppercase">
@@ -196,14 +196,14 @@ export default function LaporanIBSPage() {
                     </div>
                   </td>
                   <td className="px-8 py-5">
-                    <div className="font-semibold text-slate-700">
+                    <div className="font-semibold text-slate-700 dark:text-slate-200">
                       Debridement Lokal ODC
                     </div>
                     <div className="text-[10px] text-slate-400 italic">
                       Dr. Suroso, Sp.B
                     </div>
                   </td>
-                  <td className="px-8 py-5 text-sm text-slate-500 font-medium tracking-tight">
+                  <td className="px-8 py-5 text-sm text-slate-500 dark:text-slate-400 font-medium tracking-tight">
                     31 Mar 2026, 13:45
                   </td>
                   <td className="px-8 py-5 text-center">
@@ -223,15 +223,15 @@ export default function LaporanIBSPage() {
         </div>
 
         {/* PAGINATION INFO */}
-        <div className="px-8 py-5 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
+        <div className="px-8 py-5 bg-slate-50/50 border-t border-slate-100 dark:border-gray-800 flex items-center justify-between">
           <p className="text-xs text-slate-400 font-bold uppercase tracking-widest">
             Menampilkan 1-10 dari 124 data
           </p>
           <div className="flex gap-2">
-            <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-400 cursor-not-allowed">
+            <button className="px-4 py-2 bg-white dark:bg-gray-900 border border-slate-200 rounded-xl text-xs font-bold text-slate-400 cursor-not-allowed">
               Prev
             </button>
-            <button className="px-4 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-blue-600 hover:border-blue-600 transition-all">
+            <button className="px-4 py-2 bg-white dark:bg-gray-900 border border-slate-200 rounded-xl text-xs font-bold text-blue-600 hover:border-blue-600 transition-all">
               Next
             </button>
           </div>

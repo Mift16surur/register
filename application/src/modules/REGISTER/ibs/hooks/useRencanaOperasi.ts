@@ -19,5 +19,5 @@ export const useRencanaOperasi = () => {
     fetchData();
   }, []);
 
-  return { data, create };
+  return { data, create, refresh: fetchData };
 };

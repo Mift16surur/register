@@ -2,112 +2,156 @@
 
 import { IBSRencanaOperasi } from "../../types/ibs.type";
 import {
-  PlayCircle,
-  User,
+  User2,
+  UserPlus,
   Clock,
+  Scissors,
   MapPin,
-  Stethoscope,
-  ChevronRight,
+  CheckCircle2,
+  Activity,
+  Timer,
+  Hospital,
 } from "lucide-react";
+import { ibsService } from "../../services/ibs.service";
+import { toast } from "sonner";
 
 export default function TablePasienOperasi({
-  data,
+  operasi,
+  onRefresh,
 }: {
-  data: IBSRencanaOperasi[];
+  operasi: IBSRencanaOperasi[];
+  onRefresh?: () => void;
 }) {
-  if (!data || data.length === 0) {
-    return (
-      <div className="text-center py-10 bg-slate-50 rounded-2xl border border-slate-100 mt-4">
-        <PlayCircle size={40} className="mx-auto text-slate-300 mb-3" />
-        <p className="text-sm font-medium text-slate-500">
-          Tidak ada tindakan operasi yang sedang berlangsung.
-        </p>
-      </div>
-    );
-  }
+  const handleStatusChange = async (id: string, newStatus: string) => {
+    if (!window.confirm("Apakah pasien sudah selesai tindakan dan siap dipindah ke Recovery Room?")) return;
+
+    try {
+      await ibsService.updateStatus(id, newStatus);
+      toast.success(`Status berhasil diupdate ke ${newStatus}`);
+      if (onRefresh) onRefresh();
+    } catch (error) {
+      toast.error("Gagal update status");
+    }
+  };
 
   return (
-    <div className="w-full space-y-3 mt-4">
-      {/* Optional Table Header for List Mode */}
-      <div className="grid grid-cols-12 px-6 py-2 text-xs font-bold text-slate-500 uppercase tracking-wider bg-slate-50 rounded-t-xl border border-slate-200 border-b-0">
-        <div className="col-span-4">Pasien</div>
-        <div className="col-span-3">Tindakan</div>
-        <div className="col-span-2">Operator</div>
-        <div className="col-span-2 text-center">Durasi</div>
-        <div className="col-span-1 text-right">Aksi</div>
-      </div>
+    <div className="w-full">
+      <table className="w-full text-left border-collapse">
+        <thead>
+          <tr className="text-slate-400">
+            <th className="px-4 py-3 text-[10px] font-black uppercase tracking-[0.1em]">No</th>
+            <th className="px-4 py-3 text-[10px] font-black uppercase tracking-[0.1em]">Pasien</th>
+            <th className="px-4 py-3 text-[10px] font-black uppercase tracking-[0.1em]">Tindakan</th>
+            <th className="px-4 py-3 text-[10px] font-black uppercase tracking-[0.1em]">Tim Medis</th>
+            <th className="px-4 py-3 text-[10px] font-black uppercase tracking-[0.1em]">Monitoring OK</th>
+            <th className="px-4 py-3 text-[10px] font-black uppercase tracking-[0.1em] text-center">Aksi</th>
+          </tr>
+        </thead>
+        <tbody className="before:leading-4 before:content-['-'] before:block before:text-transparent">
+          {operasi.map((item, index) => (
+            <tr
+              key={item.id}
+              className="group bg-white hover:bg-rose-50/20 transition-all duration-300 shadow-sm border border-slate-200"
+            >
+              {/* index */}
+              <td className="px-4 py-5 text-xs font-black text-slate-400 border-y border-l border-slate-100 group-hover:border-rose-100">
+                {index + 1}
+              </td>
 
-      {data.map((d: IBSRencanaOperasi) => (
-        <div
-          key={d.id}
-          className="grid grid-cols-12 items-center gap-4 p-5 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-rose-200 hover:shadow-lg transition-all duration-300 group"
-        >
-          {/* Kolom 1: Pasien (4/12) */}
-          <div className="col-span-4 flex items-center gap-4">
-            <div className="relative">
-              <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-500 group-hover:bg-rose-100 group-hover:text-rose-600 transition-colors">
-                <User size={24} />
-              </div>
-              {/* Indikator Pulsa Hijau (Real-time Status) */}
-              <span className="absolute -top-1 -right-1 flex h-4 w-4">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white"></span>
-              </span>
-            </div>
-            <div>
-              <div className="font-bold text-slate-800 group-hover:text-rose-700 transition-colors">
-                {d.namaPasien}
-              </div>
-              <div className="flex items-center gap-2 text-xs text-slate-400 font-medium">
-                <span>{d.idKunjungan || "No ID"}</span>
-                <span className="text-slate-300">•</span>
-                <div className="flex items-center gap-1">
-                  <MapPin size={12} />
-                  {d.asalRuangan || "N/A"}
+              {/* Pasien */}
+              <td className="px-4 py-5 border-y border-slate-100 group-hover:border-rose-100">
+                <div className="flex items-center gap-4">
+                  <div className="relative">
+                    <div className="h-11 w-11 bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl flex items-center justify-center text-slate-400 shadow-inner group-hover:bg-rose-100 group-hover:text-rose-600 transition-colors">
+                      {item.jenisKelamin?.toUpperCase().startsWith("L") ? (
+                        <User2 size={20} />
+                      ) : (
+                        <UserPlus size={20} />
+                      )}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-sm font-black text-slate-800 tracking-tight leading-none mb-1">
+                      {item.namaPasien}
+                    </div>
+                    <div className="flex items-center gap-2 text-[10px] text-slate-400 font-bold uppercase">
+                      <span className="text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded-md">
+                        {item.idKunjungan}
+                      </span>
+                      <span>•</span>
+                      <span>{item.umur || 0} THN</span>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </div>
-          </div>
+              </td>
 
-          {/* Kolom 2: Tindakan (3/12) */}
-          <div className="col-span-3 space-y-1">
-            <div className="text-sm font-semibold text-slate-700 line-clamp-1">
-              {d.rencanaTindakan}
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] bg-rose-50 text-rose-600 px-2 py-0.5 rounded font-black uppercase tracking-tight border border-rose-100 animate-pulse">
-                LIVE
-              </span>
-              <span className="text-xs text-slate-400 font-medium bg-slate-100 px-2 py-0.5 rounded">
-                {d.jenisTindakan || "Elektif"}
-              </span>
-            </div>
-          </div>
+              {/* Tindakan */}
+              <td className="px-4 py-5 border-y border-slate-100 group-hover:border-rose-100">
+                <div className="flex flex-col gap-1.5 min-w-[200px]">
+                  <div className="flex items-start gap-1.5">
+                    <span className="text-[10px] font-black text-slate-400 uppercase min-w-[65px]">Diagnosa:</span>
+                    <span className="text-[11px] font-bold text-slate-700 leading-tight">
+                      {item.diagnosa}
+                    </span>
+                  </div>
+                  <div className="flex items-start gap-1.5 pt-1 border-t border-slate-50">
+                    <span className="text-[10px] font-black text-slate-400 uppercase min-w-[65px]">Tindakan:</span>
+                    <span className="text-[11px] font-black text-rose-700 tracking-tighter leading-tight italic">
+                      {item.rencanaTindakan}
+                    </span>
+                  </div>
+                </div>
+              </td>
 
-          {/* Kolom 3: Operator (2/12) */}
-          <div className="col-span-2 flex items-center gap-2 text-sm text-slate-600 font-medium">
-            <Stethoscope size={16} className="text-slate-400" />
-            <span className="line-clamp-1">
-              {d.dpjp || d.operator || "Dr. N/A"}
-            </span>
-          </div>
+              {/* Tim Medis */}
+              <td className="px-4 py-5 border-y border-slate-100 group-hover:border-rose-100">
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center gap-2">
+                    <div className="w-5 h-5 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-700 text-[9px] font-black shadow-sm">OP</div>
+                    <span className="text-[11px] font-bold text-slate-700 truncate max-w-[120px]">{item.operator}</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <div className="w-5 h-5 rounded-lg bg-blue-100 flex items-center justify-center text-blue-700 text-[9px] font-black shadow-sm">AN</div>
+                    <span className="text-[11px] font-bold text-slate-500 italic truncate max-w-[120px]">Tim Anestesi</span>
+                  </div>
+                </div>
+              </td>
 
-          {/* Kolom 4: Durasi (2/12) */}
-          <div className="col-span-2 text-center">
-            <div className="inline-flex items-center gap-2 text-rose-600 font-mono font-bold text-sm bg-rose-50 px-4 py-1.5 rounded-full border border-rose-100 shadow-innershadow-rose-100">
-              <Clock size={16} className="animate-spin-slow" />
-              <span>01:45:12</span> {/* Mockup Durasi */}
-            </div>
-          </div>
+              {/* Monitoring OK */}
+              <td className="px-4 py-5 border-y border-slate-100 group-hover:border-rose-100">
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="px-2 py-1 bg-slate-900 text-white text-[10px] font-black rounded-lg tracking-widest flex items-center gap-1.5 shadow-md">
+                      <Hospital size={10} /> OK-0{Math.floor(Math.random() * 5) + 1}
+                    </span>
+                    <div className="flex items-center gap-1.5 text-rose-600 font-mono font-bold text-xs bg-rose-50 px-2 py-0.5 rounded-lg border border-rose-100 underline decoration-rose-200">
+                      <Timer size={12} className="animate-spin-slow" />
+                      <span>01:32:04</span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-slate-400 ml-0.5">
+                    <MapPin size={11} className="text-slate-300" />
+                    <span className="text-[10px] font-bold uppercase tracking-tight">{item.asalRuangan}</span>
+                  </div>
+                </div>
+              </td>
 
-          {/* Kolom 5: Aksi (1/12) */}
-          <div className="col-span-1 text-right">
-            <button className="p-2.5 hover:bg-rose-50 rounded-xl text-slate-400 hover:text-rose-600 transition-all border border-transparent hover:border-rose-100 group-hover:scale-110">
-              <ChevronRight size={20} />
-            </button>
-          </div>
-        </div>
-      ))}
+              {/* Aksi */}
+              <td className="px-4 py-5 last:rounded-r-2xl border-y border-r border-slate-100 group-hover:border-rose-100">
+                <div className="flex items-center justify-center">
+                  <button
+                    onClick={() => handleStatusChange(item.id, "RECOVERY")}
+                    className="flex items-center gap-2 px-6 py-2.5 bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-white rounded-xl text-[11px] font-black uppercase tracking-widest transition-all duration-300 border border-amber-100 hover:border-amber-500 shadow-sm active:scale-95 group/rr"
+                    title="Pindah ke Recovery Room"
+                  >
+                    <Activity size={16} strokeWidth={2.5} className="group-hover/rr:animate-pulse" /> Pindah ke RR
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

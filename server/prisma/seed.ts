@@ -106,11 +106,65 @@ async function main() {
     'Keuangan',
     'SDM',
     'IT',
+    'Poli Klinik',
   ];
   for (const unit of units) {
     const existing = await prisma.masterUnit.findFirst({ where: { desc: unit } });
     if (!existing) {
       await prisma.masterUnit.create({ data: { desc: unit } });
+    }
+  }
+
+  console.log('Seeding Master Jaminan...');
+  const jaminans = ['Umum', 'BPJS Kesehatan', 'Jatah Perusahaan', 'Asuransi Swasta'];
+  for (const jaminan of jaminans) {
+    const existing = await prisma.masterJaminan.findFirst({ where: { desc: jaminan } });
+    if (!existing) {
+      await prisma.masterJaminan.create({ data: { desc: jaminan } });
+    }
+  }
+
+  console.log('Seeding Master Spesialis...');
+  const spesialis = ['Bedah', 'Penyakit Dalam', 'Anestesi', 'Obgyn', 'Orthopedi'];
+  for (const sp of spesialis) {
+    const existing = await prisma.masterSpesialis.findFirst({ where: { desc: sp } });
+    if (!existing) {
+      await prisma.masterSpesialis.create({ data: { desc: sp } });
+    }
+  }
+
+  console.log('Seeding Dokters...');
+  const sampleDokters = [
+    { nip: 'D001', nama: 'dr. Ahmad, Sp.B', spesialis: 'Bedah' },
+    { nip: 'D002', nama: 'dr. Siti, Sp.OG', spesialis: 'Obgyn' },
+    { nip: 'D003', nama: 'dr. Bambang, Sp.OT', spesialis: 'Orthopedi' },
+    { nip: 'D004', nama: 'dr. Linda, Sp.B', spesialis: 'Bedah' },
+  ];
+
+  for (const d of sampleDokters) {
+    const existingDokter = await prisma.dokter.findUnique({ where: { nip: d.nip } });
+    if (!existingDokter) {
+      // Create Pegawai first
+      const p = await prisma.pegawai.create({
+        data: {
+          nik: Math.random().toString().slice(2, 18),
+          namaLengkap: d.nama,
+          tanggalLahir: new Date('1980-01-01'),
+          jenisKelamin: 'LAKI_LAKI',
+          status: 'ACTIVE',
+          nip: d.nip,
+        }
+      });
+
+      const sp = await prisma.masterSpesialis.findFirst({ where: { desc: d.spesialis } });
+      
+      await prisma.dokter.create({
+        data: {
+          nip: d.nip,
+          idSpesialis: sp!.id,
+          status: 1
+        }
+      });
     }
   }
 

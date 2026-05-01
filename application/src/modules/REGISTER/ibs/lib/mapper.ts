@@ -1,4 +1,3 @@
-// lib/mapper.ts
 
 export const mapStatusColor = (status: string) => {
   switch (status) {

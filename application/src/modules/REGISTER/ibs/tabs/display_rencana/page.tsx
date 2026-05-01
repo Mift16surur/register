@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { usePasienOperasi } from "../../hooks/usePasienOperasi";
 import {
@@ -62,7 +62,7 @@ export default function DisplayBoard() {
         {stats.map((s, i) => (
           <div
             key={i}
-            className="bg-white rounded-xl shadow-md border-b-4 border-orange-400 p-4 flex flex-col items-center justify-center transition-transform hover:scale-105"
+            className="bg-white dark:bg-gray-900 rounded-xl shadow-md border-b-4 border-orange-400 p-4 flex flex-col items-center justify-center transition-transform hover:scale-105"
           >
             <p className="text-[10px] font-black text-slate-400 tracking-widest uppercase mb-1">
               {s.title}
@@ -125,7 +125,7 @@ export default function DisplayBoard() {
 function TableGroup({ title, data, color }: any) {
   return (
     <div
-      className={`bg-white rounded-xl shadow-sm border-l-8 ${color} overflow-hidden`}
+      className={`bg-white dark:bg-gray-900 rounded-xl shadow-sm border-l-8 ${color} overflow-hidden`}
     >
       <div className="bg-slate-50 px-4 py-2 border-b">
         <h2 className="font-black text-emerald-700 text-sm uppercase flex items-center gap-2">
@@ -164,7 +164,7 @@ function TableGroup({ title, data, color }: any) {
                   {d.status || "Rencana"}
                 </span>
               </td>
-              <td className="p-2 font-bold text-slate-700 uppercase">
+              <td className="p-2 font-bold text-slate-700 dark:text-slate-200 uppercase">
                 {d.namaPasien}
               </td>
               <td className="p-2 text-center text-slate-500 font-mono">

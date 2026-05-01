@@ -5,7 +5,24 @@ import { useState } from "react";
 import { useRanap } from "../../../hooks/useRanap";
 import TablePerUnit from "../../../components/tables/TablePerUnit";
 import FilterRanap from "../../../components/ui/FilterRanap";
-import { Building2, Search, Users, LayoutGrid } from "lucide-react";
+import { Building2, Search, Users, LayoutGrid, BedDouble } from "lucide-react";
+
+// Kapasitas bed per unit (mock — ganti dari API saat backend tersedia)
+const UNIT_KAPASITAS: Record<string, number> = {
+  Mawar: 10,
+  Melati: 8,
+  Cempaka: 6,
+  Anggrek: 8,
+  ICU: 4,
+  ICCU: 4,
+  NICU: 6,
+  PICU: 6,
+  Bedah: 10,
+  Interna: 12,
+  Anak: 8,
+  Kebidanan: 10,
+};
+const DEFAULT_KAPASITAS = 10; // fallback jika unit belum terdaftar
 
 export default function PerUnitTab() {
   const { data } = useRanap();
@@ -112,23 +129,43 @@ export default function PerUnitTab() {
           ))}
       </div>
 
-      {/* Ringkasan kapasitas per unit (bar visual) */}
+      {/* Sebaran kapasitas per unit (bar visual) */}
       {unitStats.length > 0 && (
         <div className="bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-xl px-5 py-4 shadow-sm space-y-3">
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
-            Sebaran Pasien per Unit
-          </p>
-          <div className="space-y-2.5">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+              Sebaran Pasien per Unit
+            </p>
+            <p className="text-[10px] text-slate-400 dark:text-slate-500 italic">
+              Berdasarkan okupansi bed
+            </p>
+          </div>
+          <div className="space-y-3">
             {unitStats.map(([unit, stat]) => {
-              const pct =
-                totalPasien > 0
-                  ? Math.round((stat.total / totalPasien) * 100)
-                  : 0;
+              const kapasitas = UNIT_KAPASITAS[unit] ?? DEFAULT_KAPASITAS;
+              const pct = Math.min(100, Math.round((stat.dirawat / kapasitas) * 100));
+              const sisaBed = Math.max(0, kapasitas - stat.dirawat);
+
+              // Warna bar berdasarkan tingkat hunian
+              const barColor =
+                pct >= 90
+                  ? "bg-red-500 dark:bg-red-400"
+                  : pct >= 70
+                  ? "bg-amber-500 dark:bg-amber-400"
+                  : "bg-violet-500 dark:bg-violet-400";
+
+              const pctColor =
+                pct >= 90
+                  ? "text-red-600 dark:text-red-400"
+                  : pct >= 70
+                  ? "text-amber-600 dark:text-amber-400"
+                  : "text-slate-400 dark:text-slate-500";
+
               return (
                 <div key={unit}>
-                  <div className="flex justify-between items-center mb-1">
-                    <div className="flex items-center gap-2">
-                      <Building2 className="w-3 h-3 text-slate-400" />
+                  <div className="flex justify-between items-center mb-1.5">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <Building2 className="w-3 h-3 text-slate-400 shrink-0" />
                       <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
                         {unit}
                       </span>
@@ -141,14 +178,27 @@ export default function PerUnitTab() {
                         </span>
                       )}
                     </div>
-                    <span className="text-xs text-slate-400">{pct}%</span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="text-[10px] text-slate-400 dark:text-slate-500 flex items-center gap-1">
+                        <BedDouble className="w-3 h-3" />
+                        {stat.dirawat}/{kapasitas} bed
+                      </span>
+                      <span className={`text-xs font-semibold ${pctColor} w-9 text-right`}>
+                        {pct}%
+                      </span>
+                    </div>
                   </div>
-                  <div className="w-full h-1.5 bg-slate-100 dark:bg-gray-800 rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-slate-100 dark:bg-gray-800 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-violet-500 dark:bg-violet-400 rounded-full transition-all duration-500"
+                      className={`h-full ${barColor} rounded-full transition-all duration-700`}
                       style={{ width: `${pct}%` }}
                     />
                   </div>
+                  {sisaBed === 0 && (
+                    <p className="text-[10px] text-red-500 dark:text-red-400 mt-0.5 font-medium">
+                      ⚠ Kapasitas penuh
+                    </p>
+                  )}
                 </div>
               );
             })}
@@ -192,7 +242,7 @@ export default function PerUnitTab() {
           </div>
         </div>
       ) : (
-        <div className="bg-white dark:bg-gray-900 border border-slate-200 dark:border-gray-800 rounded-xl overflow-hidden shadow-sm">
+        <div>
           <TablePerUnit data={filtered} />
         </div>
       )}

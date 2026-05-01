@@ -20,8 +20,9 @@ export const SearchInput = ({
   </div>
 );
 
-export const StatusBadge = ({ status }: { status: string }) => {
-  const isAktif = status.toLowerCase() === "aktif";
+export const StatusBadge = ({ status }: { status: number | string }) => {
+  // Kita buat pengecekan yang fleksibel (bisa angka 1 atau teks "Aktif")
+  const isAktif = status === 1 || status === "Aktif";
   return (
     <span
       className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
@@ -30,7 +31,7 @@ export const StatusBadge = ({ status }: { status: string }) => {
           : "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400"
       }`}
     >
-      {status}
+      {isAktif ? "Aktif" : "Non-Aktif"}
     </span>
   );
 };

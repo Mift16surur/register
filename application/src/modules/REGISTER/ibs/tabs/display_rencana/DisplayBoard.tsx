@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { usePasienOperasi } from "../../hooks/usePasienOperasi";
 import CardDisplayOperasi from "../../components/cards/CardDisplayOperasi";
@@ -57,7 +57,7 @@ export default function DisplayBoard() {
             <Layout size={24} />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-slate-800 tracking-tight">
+            <h1 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">
               Display Antrean Kamar Operasi
             </h1>
             <p className="text-sm text-slate-500 font-bold uppercase tracking-widest">
@@ -67,7 +67,7 @@ export default function DisplayBoard() {
         </div>
 
         <div className="hidden md:flex gap-4">
-          <div className="bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm flex items-center gap-2">
+          <div className="bg-white dark:bg-gray-900 px-4 py-2 rounded-xl border border-slate-200 dark:border-gray-700 shadow-sm flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
             <span className="text-xs font-bold text-slate-600 tracking-wider">
               LIVE MONITORING
@@ -93,7 +93,7 @@ export default function DisplayBoard() {
                   {col.title}
                 </h3>
               </div>
-              <span className="bg-white border border-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full text-xs font-black shadow-sm">
+              <span className="bg-white dark:bg-gray-900 border border-slate-200 text-slate-600 px-2.5 py-0.5 rounded-full text-xs font-black shadow-sm">
                 {col.data.length}
               </span>
             </div>

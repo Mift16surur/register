@@ -13,6 +13,7 @@ export const getAllRujukan = async (query: RujukanQueryRequest): Promise<Rujukan
     total: result.meta.total,
     page: result.meta.page,
     limit: result.meta.limit,
+    totalPages: result.meta.totalPages,
   };
 };
 

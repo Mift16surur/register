@@ -2,96 +2,181 @@
 
 import { IBSRencanaOperasi } from "../../types/ibs.type";
 import {
-  User,
-  Timer,
-  Activity,
+  User2,
+  UserPlus,
+  Clock,
+  ShieldCheck,
   Stethoscope,
-  ChevronRight,
-  AlertCircle,
+  Activity,
+  CheckCircle2,
+  XCircle,
+  Timer,
+  Hospital,
+  FileText,
+  Thermometer,
 } from "lucide-react";
+import { ibsService } from "../../services/ibs.service";
+import { toast } from "sonner";
 
-export default function TableRecovery({ data }: { data: IBSRencanaOperasi[] }) {
-  if (!data || data.length === 0) {
-    return (
-      <div className="text-center py-12 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200 mt-4">
-        <Timer size={40} className="mx-auto text-slate-300 mb-3" />
-        <p className="text-sm font-medium text-slate-500">
-          Ruang pemulihan (RR) saat ini kosong.
-        </p>
+export default function TableRecovery({
+  recovery,
+  onRefresh,
+}: {
+  recovery: IBSRencanaOperasi[];
+  onRefresh?: () => void;
+}) {
+  const handleStatusChange = async (id: string, newStatus: string) => {
+    if (!window.confirm("Apakah pasien sudah diobservasi dan dinyatakan stabil untuk kembali ke ruangan?")) return;
+
+    try {
+      await ibsService.updateStatus(id, newStatus);
+      toast.success("Pasien dinyatakan Selesai dan siap dipindahkan.");
+      if (onRefresh) onRefresh();
+    } catch (error) {
+      toast.error("Gagal update status");
+    }
+  };
+
+  const getReportIcon = (status?: boolean) => {
+    return status ? (
+      <div className="flex items-center gap-1.5 text-emerald-600 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-100">
+        <CheckCircle2 size={14} />
+        <span className="text-[10px] font-black uppercase tracking-tighter">Lengkap</span>
+      </div>
+    ) : (
+      <div className="flex items-center gap-1.5 text-rose-500 bg-rose-50 px-2 py-1 rounded-lg border border-rose-100 italic">
+        <XCircle size={14} />
+        <span className="text-[10px] font-black uppercase tracking-tighter opacity-70">Belum</span>
       </div>
     );
-  }
+  };
 
   return (
-    <div className="w-full space-y-4 mt-4">
-      {/* Header Label - Hidden on Mobile */}
-      <div className="hidden lg:grid grid-cols-12 px-6 py-2 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">
-        <div className="col-span-4">Informasi Pasien</div>
-        <div className="col-span-4">Diagnosa & Tindakan</div>
-        <div className="col-span-3 text-center">Observasi RR</div>
-        <div className="col-span-1 text-right">Detail</div>
-      </div>
+    <div className="w-full overflow-x-auto">
+      <table className="min-w-[1400px] w-full text-left border-collapse">
+        <thead>
+          <tr className="bg-slate-50/50">
+            <th className="sticky left-0 z-10 bg-[#fcfcfd] px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200 w-12 text-center">No</th>
+            <th className="sticky left-12 z-10 bg-[#fcfcfd] px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200 min-w-[220px]">Informasi Pasien</th>
+            <th className="px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200">Waktu OP</th>
+            <th className="px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200 min-w-[180px]">Diagnosa</th>
+            <th className="px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200 min-w-[200px]">Tindakan Riil</th>
+            <th className="px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200">Operator</th>
+            <th className="px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200">Asal Ruang</th>
+            <th className="px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200 min-w-[150px]">Jenis Anestesi</th>
+            <th className="px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200">Ruang OK</th>
+            <th className="px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200 text-center">Lap. OP</th>
+            <th className="px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200 text-center">Lap. AN</th>
+            <th className="px-4 py-4 text-[10px] font-black uppercase tracking-wider text-slate-400 border-b border-slate-200 text-center sticky right-0 z-10 bg-slate-50/50 shadow-[-4px_0_4px_-2px_rgba(0,0,0,0.05)]">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {recovery.map((item, index) => (
+            <tr
+              key={item.id}
+              className="group hover:bg-slate-50/80 transition-all border-b border-slate-100 last:border-0"
+            >
+              {/* No */}
+              <td className="sticky left-0 z-10 bg-white group-hover:bg-slate-50 text-xs font-black text-slate-400 text-center">{index + 1}</td>
 
-      {data.map((d: IBSRencanaOperasi) => (
-        <div
-          key={d.id}
-          className="grid grid-cols-1 lg:grid-cols-12 items-center gap-4 p-5 bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-amber-300 hover:shadow-md transition-all duration-300 group"
-        >
-          {/* Kolom 1: Pasien */}
-          <div className="col-span-12 lg:col-span-4 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-amber-100 group-hover:text-amber-600 transition-colors">
-              <User size={24} />
-            </div>
-            <div>
-              <div className="font-bold text-slate-800 group-hover:text-amber-700 transition-colors line-clamp-1">
-                {d.namaPasien}
-              </div>
-              <div className="flex items-center gap-2 text-[11px] text-slate-400 font-bold uppercase tracking-tight">
-                <span>{d.idKunjungan || "No ID"}</span>
-                <span className="text-slate-200">•</span>
-                <span className="text-amber-600/70">{d.asalRuangan}</span>
-              </div>
-            </div>
-          </div>
+              {/* Pasien (Nama, NoRM, Jaminan) */}
+              <td className="sticky left-12 z-10 bg-white group-hover:bg-slate-50 py-5 px-4">
+                <div className="flex flex-col gap-1.5">
+                  <span className="text-sm font-black text-slate-800 tracking-tight leading-none truncate max-w-[180px]">
+                    {item.namaPasien}
+                  </span>
+                  <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
+                    <span className="text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded leading-none">
+                      {item.noRm}
+                    </span>
+                    <span className="text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded leading-none border border-blue-100">
+                      {item.jenisKelamin?.toUpperCase().startsWith("L") ? "Laki-laki" : "Perempuan"}
+                    </span>
+                    <span className="text-amber-600 inline-flex items-center gap-1 leading-none ml-1">
+                      <ShieldCheck size={10} strokeWidth={3} /> {item.jaminan}
+                    </span>
+                  </div>
+                </div>
+              </td>
 
-          {/* Kolom 2: Diagnosa & Operator */}
-          <div className="col-span-12 lg:col-span-4 space-y-1 lg:border-l lg:pl-6 border-slate-100">
-            <div className="text-sm font-semibold text-slate-600 line-clamp-1 italic">
-              {d.diagnosa}
-            </div>
-            <div className="flex items-center gap-2 text-xs text-slate-400">
-              <Stethoscope size={14} />
-              <span className="font-medium">{d.dpjp || d.operator}</span>
-            </div>
-          </div>
+              {/* Waktu OP */}
+              <td className="px-4 py-5 font-mono text-xs font-bold text-slate-600">
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center gap-1.5 text-slate-400 font-medium">
+                    <Clock size={12} />
+                    {item.waktuOperasi.split(',')[0]}
+                  </div>
+                  <div className="text-sm font-black text-slate-700">
+                    {item.waktuOperasi.split(',')[1]?.trim() || "-"}
+                  </div>
+                </div>
+              </td>
 
-          {/* Kolom 3: Status Observasi */}
-          <div className="col-span-8 lg:col-span-3 flex flex-col items-center justify-center bg-slate-50/80 rounded-xl py-2 border border-slate-100">
-            <div className="flex items-center gap-2 text-amber-600 font-mono font-black text-sm">
-              <Activity size={14} className="animate-pulse" />
-              <span>00:45:10</span>
-            </div>
-            <span className="text-[9px] font-bold text-slate-400 uppercase tracking-tighter">
-              Aldrete Monitoring
-            </span>
-          </div>
+              {/* Diagnosa */}
+              <td className="px-4 py-5 text-[11px] font-medium text-slate-500 leading-relaxed italic">
+                {item.diagnosa}
+              </td>
 
-          {/* Kolom 4: Aksi */}
-          <div className="col-span-4 lg:col-span-1 text-right">
-            <button className="p-2.5 bg-white hover:bg-amber-50 rounded-xl text-slate-300 hover:text-amber-600 transition-all border border-slate-100 hover:border-amber-200 shadow-sm">
-              <ChevronRight size={20} />
-            </button>
-          </div>
+              {/* Tindakan Riil */}
+              <td className="px-4 py-5">
+                <div className="p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-[11px] font-black text-slate-700 leading-tight">
+                  {item.tindakanRiil}
+                </div>
+              </td>
 
-          {/* Alert Mini (Optional) */}
-          <div className="col-span-12 flex items-center gap-2 pt-3 mt-1 border-t border-slate-50">
-            <AlertCircle size={12} className="text-amber-400" />
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">
-              Pantau Kesadaran & Respirasi Pasien
-            </span>
-          </div>
-        </div>
-      ))}
+              {/* Operator */}
+              <td className="px-4 py-5 whitespace-nowrap">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600"><Stethoscope size={12} /></div>
+                  <span className="text-[11px] font-bold text-slate-600">{item.operator || item.dpjp}</span>
+                </div>
+              </td>
+
+              {/* Asal Ruang */}
+              <td className="px-4 py-5">
+                <span className="text-[10px] font-black text-slate-400 border border-slate-200 px-2 py-1 rounded-lg uppercase tracking-tight inline-flex items-center gap-1">
+                  <Hospital size={10} /> {item.asalRuangan}
+                </span>
+              </td>
+
+              {/* Jenis Anestesi */}
+              <td className="px-4 py-5">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600"><Thermometer size={12} /></div>
+                  <span className="text-[11px] font-black text-blue-700 tracking-tighter">{item.jenisAnestesi}</span>
+                </div>
+              </td>
+
+              {/* Ruang OK */}
+              <td className="px-4 py-5">
+                <div className="bg-slate-900 text-white text-[10px] font-black px-2.5 py-1 rounded-lg tracking-[0.1em] shadow-sm inline-block">
+                  {item.ruangOk}
+                </div>
+              </td>
+
+              {/* Lap. OP Status */}
+              <td className="px-4 py-5 text-center">
+                <div className="flex justify-center">{getReportIcon(item.hasLaporanOperasi)}</div>
+              </td>
+
+              {/* Lap. AN Status */}
+              <td className="px-4 py-5 text-center">
+                <div className="flex justify-center">{getReportIcon(item.hasLaporanAnestesi)}</div>
+              </td>
+
+              {/* Aksi */}
+              <td className="px-4 py-5 text-center sticky right-0 z-10 bg-white group-hover:bg-slate-50 shadow-[-4px_0_4px_-2px_rgba(0,0,0,0.05)]">
+                <button
+                  onClick={() => handleStatusChange(item.id, "SELESAI")}
+                  className="flex items-center gap-1.5 px-4 py-2 bg-emerald-600 text-white hover:bg-emerald-700 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all shadow-lg shadow-emerald-200 active:scale-95"
+                >
+                  <CheckCircle2 size={14} strokeWidth={2.5} /> Selesai
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
